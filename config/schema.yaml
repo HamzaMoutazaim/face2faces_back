@@ -1,0 +1,28 @@
+author: "Mamadou Diagne <fordiagne@gmail.com>"
+id:
+        generationStrategy: "uuid"
+namespaces:
+        entity: App\Generator
+types:
+    Person:
+        properties:
+            email: { groups: [ personRead, personWrite ], unique: true }
+            gender: { groups: [ personRead, personMiniRead, personWrite, personUpdate ] }
+            image: { groups: [ personRead, personMiniRead ] }
+            familyName: { groups: [ personRead, personMiniRead, personWrite, personUpdate ] }
+            givenName: { groups: [ personRead, personMiniRead, personWrite, personUpdate ] }
+            birthDate: { groups: [ personRead, personWrite, personUpdate ] }
+            jobTitle: { groups: [ personRead, personMiniRead, personWrite, personUpdate ] }
+            description: { groups: [ personRead, personWrite, personUpdate ] }
+            telephone: { groups: [ personRead, personWrite, personUpdate ] }
+            fullname: { range: "Text", ormColumn: 'type="string", length=255, nullable=true' }
+            roles: { range: "Text", ormColumn: 'type="json_array", nullable=true' }
+            password: { range: "Text", ormColumn: 'type="string", length=64, nullable=true' }
+            address: { range: "PostalAddress" }
+            name: ~
+            children: ~
+            createdAt: { range: "DateTime" }
+            updatedAt: { range: "DateTime" } 
+    CreativeWork:
+        parent: false
+        properties:

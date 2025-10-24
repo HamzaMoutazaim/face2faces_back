@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "398638772336",
+    "project_id": "facework-d4584",
+    "storage_bucket": "facework-d4584.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:398638772336:android:40ca00ec723a561dbdc4b5",
+        "android_client_info": {
+          "package_name": "com.facework"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjiaTNNkgrZ84fO8RGt6onGfMGluCvpHk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

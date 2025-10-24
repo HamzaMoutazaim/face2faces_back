@@ -1,0 +1,16 @@
+{{- if .Values.postgresql.url}}
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: nfs-pv-uploads
+spec:
+  selector:
+    matchLabels:
+      app: pv-uploads
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  resources:
+    requests:
+      storage: 2Gi
+{{- end }}

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="global" datatype="plaintext" source-language="es" target-language="es">
+    <body>
+      <trans-unit id="push.userinvitedproject.subtitle" resname="push.userinvitedproject.subtitle">
+          <source xml:lang="es">grupo %{project}</source>
+          <target xml:lang="es">grupo %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinvitedproject.body" resname="push.userinvitedproject.body">
+          <source xml:lang="es">te ha enviado una invitación</source>
+          <target xml:lang="es">te ha enviado una invitación</target>
+      </trans-unit>
+
+      <trans-unit id="push.userremindermessage.subtitle" resname="push.userremindermessage.subtitle">
+          <source xml:lang="es">grupo %{project}</source>
+          <target xml:lang="es">grupo %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userremindermessage.body" resname="push.userremindermessage.body">
+          <source xml:lang="es">Acaba de enviarte un recordatorio sobre un mensaje</source>
+          <target xml:lang="es">Acaba de enviarte un recordatorio sobre un mensaje</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreminderaction.body" resname="push.userreminderaction.body">
+          <source xml:lang="es">¡Recordatorio recibido!</source>
+          <target xml:lang="es">¡Recordatorio recibido!</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.subtitle" resname="push.usercommentedmessage.subtitle">
+          <source xml:lang="es">grupo %{project}</source>
+          <target xml:lang="es">grupo %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodysender" resname="push.usercommentedmessage.bodysender">
+          <source xml:lang="es">Comentó sobre tu pregunta, Tema %{subject}</source>
+          <target xml:lang="es">Comentó sobre tu pregunta, Tema %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodyrecipient" resname="push.usercommentedmessage.bodyrecipient">
+          <source xml:lang="es">Comentó sobre una pregunta en el tema %{subject}</source>
+          <target xml:lang="es">Comentó sobre una pregunta en el tema %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodycopy" resname="push.usercommentedmessage.bodycopy">
+          <source xml:lang="es">Te puso en copia de un comentario en el tema %{subject}</source>
+          <target xml:lang="es">Te puso en copia de un comentario en el tema %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedanswer.subtitle" resname="push.userreceivedanswer.subtitle">
+          <source xml:lang="es">grupo %{project}</source>
+          <target xml:lang="es">grupo %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedanswer.body" resname="push.userreceivedanswer.body">
+          <source xml:lang="es">Acaba de responder a tu mensaje, Tema %{subject}</source>
+          <target xml:lang="es">Acaba de responder a tu mensaje, Tema %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedansweraction.body" resname="push.userreceivedansweraction.body">
+          <source xml:lang="es">Acaba de validar tu propuesta</source>
+          <target xml:lang="es">Acaba de validar tu propuesta</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedansweractionrefus.body" resname="push.userreceivedansweractionrefus.body">
+          <source xml:lang="es">Acaba de rechazar tu propuesta</source>
+          <target xml:lang="es">Acaba de rechazar tu propuesta</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedmessage.subtitle" resname="push.userreceivedmessage.subtitle">
+          <source xml:lang="es">grupo %{project} - ORGANIZADO</source>
+          <target xml:lang="es">grupo %{project} - ORGANIZADO</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedmessage.body" resname="push.userreceivedmessage.body">
+          <source xml:lang="es">Te ha enviado un mensaje en el tema %{subject}</source>
+          <target xml:lang="es">Te ha enviado un mensaje en el tema %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedmessageaction.body" resname="push.userreceivedmessageaction.body">
+          <source xml:lang="es">Acaba de enviarte una propuesta</source>
+          <target xml:lang="es">Acaba de enviarte una propuesta</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercopymessage.subtitle" resname="push.usercopymessage.subtitle">
+          <source xml:lang="es">grupo %{project} - ORGANIZADO</source>
+          <target xml:lang="es">grupo %{project} - ORGANIZADO</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercopymessage.body" resname="push.usercopymessage.body">
+          <source xml:lang="es">Te ha puesto en copia de un mensaje en el tema %{subject}</source>
+          <target xml:lang="es">Te ha puesto en copia de un mensaje en el tema %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinstantmessage.subtitle" resname="push.userinstantmessage.subtitle">
+          <source xml:lang="es">grupo %{project} - INSTANTÁNEO</source>
+          <target xml:lang="es">grupo %{project} - INSTANTÁNEO</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinstantmessage.body" resname="push.userinstantmessage.body">
+          <source xml:lang="es">Te ha enviado un mensaje</source>
+          <target xml:lang="es">Te ha enviado un mensaje</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercopyansweredmessage.subtitle" resname="push.usercopyansweredmessage.subtitle">
+          <source xml:lang="es">grupo %{project} - ORGANIZADO</source>
+          <target xml:lang="es">grupo %{project} - ORGANIZADO</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercopyansweredmessage.body" resname="push.usercopyansweredmessage.body">
+          <source xml:lang="es">Acaba de ponerte en copia de su respuesta</source>
+          <target xml:lang="es">Acaba de ponerte en copia de su respuesta</target>
+      </trans-unit>
+
+      <trans-unit id="push.actionreceive.body" resname="push.actionreceive.body">
+          <source xml:lang="es">Acaba de asignarte una nueva tarea</source>
+          <target xml:lang="es">Acaba de asignarte una nueva tarea</target>
+      </trans-unit>
+
+    </body>
+  </file>
+</xliff>

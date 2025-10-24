@@ -1,0 +1,135 @@
+resources:
+    App\Entity\Company:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["companyRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+                swagger_context:
+                    summary: "Get company resource if the current user own that company."
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["companyUpdate"]
+                swagger_context:
+                    summary: "Update company resource if the current user own that company."
+            delete:
+                access_control: "is_granted('DELETE', object)"
+                swagger_context:
+                    summary: "Removes the company resource"
+            updatepicture:
+                method: 'POST'
+                path: /companies/{id}/image
+                controller: App\Controller\LinkFileToCompanyAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["imageAttach"]
+                swagger_context:
+                    summary: "Update project image"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+        collectionOperations:
+            get:
+                normalization_context:
+                    groups: ["companyMiniRead", "messageActionRead", "companyMiniRead"]
+                swagger_context:
+                    summary: "Retrieves the collection of company resources of the current user."
+            post:
+                method: 'POST'
+                access_control: "is_anonymous()"
+                path: /pub/companies
+                denormalization_context:
+                    groups: ["companyWrite"]
+                swagger_context:
+                    summary: "Create a new company row or update it if the key already exists for the current user"
+            create_company:
+                #access_control: "is_anonymous()"
+                method: "POST"
+                path: /pub/create-company
+                denormalization_context:
+                    groups: ["userWrite", "companyUserComp", "companyWrite", "userCompanyWrite"]
+                swagger_context:
+                    summary: "Register to the application"
+                    tags: ["Connexion"]
+            checkout:
+                method: "POST"
+                path: /stripe/checkout
+                controller: App\Controller\CheckoutAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Checkout subscription"
+                    tags: ["Stripe"]
+            checkout2:
+                method: "POST"
+                path: /create-checkout-session
+                controller: App\Controller\Checkout2Action
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Checkout subscription"
+                    tags: ["Stripe"]
+            upgrade-pack:
+                method: "POST"
+                path: /upgrade-pack
+                controller: App\Controller\UpgradePackAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Checkout subscription"
+                    tags: ["Stripe"]
+            preview-upgrade-pack:
+                method: "POST"
+                path: /preview-upgrade-pack
+                controller: App\Controller\PreviewUpPackAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Checkout subscription"
+                    tags: ["Stripe"]
+            checkoutSuccess:
+                method: "GET"
+                path: /stripe/checkout-success
+                controller: App\Controller\CheckoutSuccessAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Checkout success"
+                    tags: ["Stripe"]
+            checkoutCancel:
+                method: "GET"
+                path: /stripe/checkout-cancel
+                controller: App\Controller\CheckoutCancelAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Checkout cancel"
+                    tags: ["Stripe"]
+            getcontacts:
+                method: "GET"
+                path: /countcontacts
+                controller: App\Controller\AllContactsAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "get Company Contacts Number"

@@ -1,0 +1,67 @@
+resources:
+    App\Entity\Filegenericinstant:
+        iri: http://schema.org/MediaObject
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["FilegenericRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["filegenericUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+        collectionOperations:
+            get:
+                normalization_context:
+                    groups: ["filegenericMiniRead", "projectMiniRead", "extraMessageRead", "messageMiniRead", "tagMiniRead"]
+            post:
+                method: "POST"
+                path: /filegenericinstants
+                controller: App\Controller\CreateFilegenericinstantAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["filegenericWrite"]
+                swagger_context:
+                    summary: "Post document"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            adddrivefiles:
+                method: 'POST'
+                path: /adddrivefiles
+                controller: App\Controller\CreateFilegenericDriveAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["filegenericWrite"]
+                swagger_context:
+                    summary: "Post document"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            drivefiles:
+                method: 'GET'
+                path: /drivefiles
+                controller: App\Controller\GetDriveFilesAction
+                defaults: 
+                    _api_receive: false
+                normalization_context:
+                    groups: ["filegenericMiniRead", "projectMiniRead", "extraMessageRead", "messageMiniRead", "tagMiniRead"]
+                swagger_context:
+                    summary: "Get all files changed in the face&face and the whatsapp"
+            getFile:
+                method: 'GET'
+                path: /uploadfile
+                controller: App\Controller\UploadFilesAction
+                swagger_context:
+                    summary: "Download file"
+                    parameters:
+                        - {name: 'url', type: 'string', in: 'query', required: false}

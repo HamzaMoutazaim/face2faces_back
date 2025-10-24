@@ -1,0 +1,10 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.contactus.subject'|trans }}{% endblock %}
+
+{% set intro       = 'email.contactus.subject'|trans %}
+
+{% block content %}
+    {{ 'email.contactus.body'|trans({'%{nature}': nature, '%{object}': object, '%{givenName}': givenName, '%{lastName}': lastName, '%{email}': email, '%{message}': message})|raw }}
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.helpreceived.subject'|trans({'%{subject}': subject}) }}{% endblock %}
+
+{% set intro       = subject %}
+
+{% block content %}
+    <p style="margin: 0px; color: black; line-height: 1.6;">
+    {{ 'email.helpreceived.body'|trans({'%{sender}': user.fullName})|raw }}
+    <p style="font-weight: bold;">{{ text|nl2br|raw }}</p><br/>
+    </p>
+{% endblock %}

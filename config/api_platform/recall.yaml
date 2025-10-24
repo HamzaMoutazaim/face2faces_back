@@ -1,0 +1,25 @@
+resources:
+    App\Entity\Recall:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["recallRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            delete:
+                access_control: "is_granted('ROLE_ADMIN')"
+                swagger_context:
+                    summary: "Removes the Recall resource. [ADMIN ONLY]"
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                normalization_context: 
+                    groups: ["recallMiniRead"]
+                swagger_context:
+                    summary: "Retrieves the collection of Recall resources. [ADMIN ONLY]"
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["recallWrite"]

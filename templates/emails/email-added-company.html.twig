@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.emailaddedcompany.intro'|trans }}{% endblock %}
+
+{% set intro       = 'email.emailaddedcompany.intro'|trans %}
+{% set buttontexte = 'email.emailaddedcompany.buttontexte'|trans %}
+{% set buttonurl   = urlapplication %}
+{% set buttonurlmobile   = buttonurlmobile %}
+
+{% block content %}
+    {{ 'email.emailaddedcompany.body'|trans({'%{usernamehote}': userProject.userhote.givenName, '%{companyName}': userProject.project.name})|raw }}
+{% endblock %}

@@ -1,0 +1,56 @@
+resources:
+    App\Entity\UserProject:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["userProjectRead", "projectMiniRead", "userMiniRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                denormalization_context:
+                    groups: ["userProjectUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+            markasread:
+                method: "PUT"
+                path: /user-projects/{idproject}/markasread
+                controller: App\Controller\MarkAsReadProjectAction
+                swagger_context:
+                    summary: "mark as read the messages of the project"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["userProjectMiniRead", "projectMiniRead", "userMiniRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["userProjectWrite"]
+            userWithMessage:
+                method: 'GET'
+                path: /users-used
+                normalization_context:
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead"]
+                swagger_context:
+                    summary: "Get uniq tag used"
+            relaunchinv:
+                method: "GET"
+                path: /relaunchinv
+                controller: App\Controller\RelaunchInvitationAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "projectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "relaunch invitation"
+                    parameters:
+                        - { name: 'userproject', type: 'string', in: 'query', required: false }
+            countallnotif:
+                method: "GET"
+                path: /countnotif
+                controller: App\Controller\GetNotifBlocAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "projectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "get sum notif fil or bloc"
+                    parameters:
+                        - { name: 'type', type: 'string', in: 'query', required: true }

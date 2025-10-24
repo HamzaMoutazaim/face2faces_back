@@ -1,0 +1,56 @@
+resources:
+    App\Entity\Filegeneric:
+        iri: http://schema.org/MediaObject
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["FilegenericRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["filegenericUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+        collectionOperations:
+            get:
+                normalization_context:
+                    groups: ["filegenericMiniRead", "projectMiniRead", "extraMessageRead", "messageMiniRead", "tagMiniRead"]
+            download:
+                method: 'GET'
+                path: /media/{id}/download
+                controller: App\Controller\MediaDownloadAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "get file"
+                    parameters:
+                        - {name: 'id', type: 'string', in: 'path', required: false}
+            downloadinst:
+                method: 'GET'
+                path: /mediainstant/{id}/download
+                controller: App\Controller\MediaInstDownloadAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "get file"
+                    parameters:
+                        - {name: 'id', type: 'string', in: 'path', required: false}
+            post:
+                access_control: "is_granted('CREATE', object)"
+                method: "POST"
+                path: /filegenerics
+                controller: App\Controller\CreateFilegenericAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["filegenericWrite"]
+                swagger_context:
+                    summary: "Post document"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"

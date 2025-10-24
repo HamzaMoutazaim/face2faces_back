@@ -1,0 +1,87 @@
+resources:
+    App\Entity\Action:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["actionMiniRead", "userMiniRead", "projectMiniRead", "tagMiniRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+                normalization_context:
+                    groups: ["actionMiniRead", "userMiniRead", "projectMiniRead", "tagMiniRead", "messageRead"]
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["actionUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+            updatedocument:
+                method: 'POST'
+                path: /actions/{id}/document
+                controller: App\Controller\LinkFileToActionAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["imageAttach"]
+                swagger_context:
+                    summary: "Update action document"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+            nextAction:
+                method: 'GET'
+                path: /actions/{id}/next
+                controller: App\Controller\GetNextActionNumberAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Get Action notification"
+                    parameters:
+                        - {name: 'idaction', type: 'string', in: 'query', required: false}
+        collectionOperations:
+            get:
+                normalization_context:
+                    groups: ["actionMiniRead", "userMiniRead", "projectCaption", "tagMiniRead", "messageMiniRead", "messageAction", "fileAttach", "recallMiniRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["actionWrite"]
+            notifications:
+                method: "GET"
+                path: /actions-notifications
+                controller: App\Controller\GetActionNotificationsAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Get Action notification"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+                    parameters:
+                        - {name: 'idaction', type: 'string', in: 'query', required: false}   
+            notifJournal:
+                method: "GET"
+                path: /actions-journal-notifications
+                controller: App\Controller\GetActionJournalNotificationsAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Get Action notification"
+            notificationRead:
+                method: "GET"
+                path: /read-notifications
+                controller: App\Controller\SetNotificationsReadAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Mark all responsable notification as read"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+                    parameters:
+                        - {name: 'action', type: 'string', in: 'query', required: false}  
+                        

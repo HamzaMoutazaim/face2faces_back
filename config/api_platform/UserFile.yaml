@@ -1,0 +1,23 @@
+resources:
+    App\Entity\UserFile:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["userFileRead", "fileMiniRead", "fileMiniRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                denormalization_context:
+                    groups: ["userFileUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["userFileMiniRead", "fileMiniRead", "fileMiniRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["userFileWrite"]

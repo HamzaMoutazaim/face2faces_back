@@ -1,0 +1,38 @@
+resources:
+    App\Entity\Task:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["taskMiniRead", "userMiniRead", "projectMiniRead", "tagMiniRead", "actionMiniRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["taskUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+            updatedocument:
+                method: 'POST'
+                path: /tasks/{id}/document
+                controller: App\Controller\LinkFileToTaskAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["imageAttach"]
+                swagger_context:
+                    summary: "Update task document"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+        collectionOperations:
+            get:
+                normalization_context:
+                    groups: ["taskMiniRead", "userMiniRead", "projectCaption", "tagMiniRead", "actionMiniRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["taskWrite"]

@@ -1,0 +1,23 @@
+resources:
+    App\Entity\UserStorages:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                denormalization_context:
+                    groups: ["userProjectUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["userProjectMiniRead", "projectMiniRead", "userMiniRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["userStorageWrite"]

@@ -1,0 +1,464 @@
+resources:
+    App\Entity\User:
+        iri: http://schema.org/Person
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["userRead"]
+        itemOperations:
+            get: 
+                normalization_context: 
+                    groups: ["userMiniRead"]
+                swagger_context:
+                    summary: "Retrieves a User resource. If the current user try to get his own resource, it will be extra informations like email address and roles."
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                validation_groups: ["userUpdate"]
+                denormalization_context:
+                    groups: ["userUpdate"]
+                swagger_context:
+                    summary: "Update user info / change password / Change email address"
+                    tags: ["Connexion", "User"]
+            updatepicture:
+                method: 'POST'
+                path: /users/{id}/profil
+                controller: App\Controller\LinkFileToUserAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["imageAttach"]
+                swagger_context:
+                    summary: "Update user profil picture"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            delete:
+                method: 'DELETE'
+                path: /users/{id}
+                controller: App\Controller\DeleteUserAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["User"]
+                swagger_context:
+                    summary: "drop user"
+                    parameters:
+                        - {name: 'id', type: 'string', in: 'path', required: false}
+                        - {name: 'type', type: 'string', in: 'query', required: false}
+        collectionOperations:
+            get:
+                pagination_enabled: false
+                normalization_context: 
+                    groups: ["userMiniRead"]
+                swagger_context:
+                    summary: "Retrieves the collection of User. It return only 30 users by default. pagination is disable in this service"
+            post:
+                access_control: "is_granted('ROLE_ADMIN')"
+                validation_groups: ["userWrite"]
+                denormalization_context:
+                    groups: ["userWrite"]
+                swagger_context:
+                    summary: "Add user to the application [ADMIN ONLY]"
+                    tags: ["Connexion"]
+            register:
+                access_control: "is_anonymous()"
+                method: "POST"
+                path: /pub/register
+                validation_groups: ["userWrite"]
+                denormalization_context:
+                    groups: ["userWrite"]
+                swagger_context:
+                    summary: "Register to the application"
+                    tags: ["Connexion"]
+            import:
+                method: 'POST'
+                path: /users/import
+                controller: App\Controller\ImportUserAction
+                normalization_context:
+                    groups: ["userWrite"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Import users CSV"
+            export-data:
+                method: 'POST'
+                path: /user/request-export
+                controller: App\Controller\ExportUserDataAction
+                normalization_context:
+                    groups: ["userWrite"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "exporter les données utilisateurs"
+                
+            addOneUser:
+                method: 'POST'
+                path: /users/adduser
+                controller: App\Controller\AddUserAction
+                normalization_context:
+                    groups: ["userWrite"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Add user to the company"
+                    parameters:
+                        - {name: 'email', type: 'string', in: 'query', required: true}
+
+            login:
+                method: "POST"
+                access_control: "is_anonymous()"
+                path: /pub/login
+                swagger_context:
+                    summary: "Login to the application"
+                    consumes:
+                        - "application/json"
+                        - "application/ld+json"
+                    produces:
+                        - "application/ld+json"
+                    parameters:
+                        -   in: body
+                            name: user
+                            description: "User's authentication credentials"
+                            schema:
+                                type: object
+                                required: [email, plainPassword]
+                                properties:
+                                    email:
+                                        type: string
+                                    plainPassword:
+                                        type: string
+                    tags: ["Connexion"]
+                    responses:
+                        200:
+                            description: 'give JWT token'
+                            schema:
+                                $ref: '#/definitions/Token'
+            getrecip:
+                method: "GET"
+                path: /fetch-recipients
+                controller: App\Controller\FetchRecipientAction
+                #normalization_context:
+                    #groups: ["userMiniRead"]
+                swagger_context:
+                    summary: "To post an answer, the user must be the recipient of the question and have accepted the project who belong that question.
+                    The question must not be disabled (isMessageDisabled: FALSE) and should not have already an answer (isMessageAnswered: TRUE)"
+            getExpeditors:
+                method: 'GET'
+                path: /expeditors
+                #controller: App\Controller\GetContactsAction
+                normalization_context:
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users who accepted project that current user belong"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+            getExpeditorsDocuments:
+                method: "GET"
+                path: /docexpeditors
+                controller: App\Controller\GetDocumentsExpAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all docs transmitters"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+            getRecipient:
+                method: 'GET'
+                path: /recipients
+                #controller: App\Controller\GetContactsAction
+                normalization_context:
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users who accepted project that current user belong"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+            getPorteur:
+                method: 'GET'
+                path: /porteurs
+                #controller: App\Controller\GetContactsAction
+                normalization_context:
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all porters from projects"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+            getManager:
+                method: 'GET'
+                path: /managers
+                #controller: App\Controller\GetContactsAction
+                normalization_context:
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all managers from projects"
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"
+            getcontacts:
+                method: 'GET'
+                path: /contacts
+                #controller: App\Controller\GetContactsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users who accepted project that current user belong"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            getallcontacts:
+                method: 'GET'
+                path: /allcontacts
+                #controller: App\Controller\GetContactsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users from database"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            gettodayContacts:
+                method: 'GET'
+                path: /todaycontacts
+                #controller: App\Controller\GetContactsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users from database"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            getyesterdaycontacts:
+                method: 'GET'
+                path: /yesterdaycontacts
+                #controller: App\Controller\GetContactsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users from database"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            getbeforeyesterdaycontacts:
+                method: 'GET'
+                path: /beforeyesterdaycontacts
+                #controller: App\Controller\GetContactsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users from database"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            getweekcontacts:
+                method: 'GET'
+                path: /weekcontacts
+                #controller: App\Controller\GetContactsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users from database"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            getmonthcontacts:
+                method: 'GET'
+                path: /monthcontacts
+                #controller: App\Controller\GetContactsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users from database"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            getuserprojects:
+                method: 'GET'
+                path: /userprojects
+                normalization_context:
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all users of current users belong"
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            getcompextusers:
+                method: 'GET'
+                path: /mycontacts
+                controller: App\Controller\GetCompExtContactsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all internal and external contacts"
+                    parameters:
+                        - {name: 'id', type: 'string', in: 'path', required: false}
+                        - {name: 'company', type: 'string', in: 'path', required: false}
+            contactUs:
+                method: "POST"
+                access_control: "is_anonymous()"
+                path: /pub/contactus
+                controller: App\Controller\ContactUsAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Contact us form"
+                    parameters:
+                        - {name: 'type', type: 'string', in: 'query', required: false}
+                        - {name: 'object', type: 'string', in: 'query', required: false}
+                        - {name: 'givenName', type: 'string', in: 'query', required: false}
+                        - {name: 'lastName', type: 'string', in: 'query', required: false}
+                        - {name: 'email', type: 'string', in: 'query', required: true}
+                        - {name: 'message', type: 'string', in: 'query', required: true}
+            redirectmobile:
+                method: "GET"
+                access_control: "is_anonymous()"
+                path: /pub/app
+                controller: App\Controller\mobileAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Redirect to mobile app"
+                    parameters:
+                        - {name: 'link', type: 'string', in: 'query', required: false}
+            total:
+                method: "GET"
+                access_control: "is_anonymous()"
+                path: /pub/total
+                controller: App\Controller\StatGlobalAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Stat total"
+            stats:
+                method: 'GET'
+                path: /stats
+                controller: App\Controller\GetStatsAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get stats"
+                    parameters:
+                        - {name: 'id', type: 'string', in: 'path', required: false}
+                        - {name: 'company', type: 'string', in: 'path', required: false}
+            storage:
+                method: 'GET'
+                path: /storage
+                controller: App\Controller\GetStorageAction
+                normalization_context: 
+                    groups: ["userAttach", "userMiniRead"]
+                swagger_context:
+                    summary: "Get storage"
+                    parameters:
+                        - {name: 'id', type: 'string', in: 'path', required: false}
+                        - {name: 'company', type: 'string', in: 'path', required: false}
+            disableuser:
+                method: 'POST'
+                path: /users/disable
+                controller: App\Controller\UserDisabledAction
+                normalization_context:
+                    groups: ["userAttach", "userMiniRead"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Disable or delete user"
+
+    App\Dto\User\UserConfirmation:
+        itemOperations: {}
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                method: 'GET'
+                swagger_context:
+                    tags: ["Connexion"]
+                    summary: "Do nothing [ADMIN ONLY]"
+            post:
+                method: POST
+                path: /pub/user-confirmation
+                access_control: "is_anonymous()"
+                swagger_context:
+                    summary: "Confirms user account creation"
+                    tags: ["Connexion"]
+                    responses:
+                        204:
+                            description: "Successful confirmation of a user's account creation"
+
+    App\Dto\User\ForgotPasswordRequest:
+        itemOperations: {}
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                method: 'GET'
+                swagger_context:
+                    tags: ["Connexion"]
+                    summary: "Do nothing [ADMIN ONLY]"
+            post:
+                method: POST
+                path: /pub/forgot-password-request
+                access_control: "is_anonymous()"
+                swagger_context:
+                    tags: ["Connexion"]
+                    summary: "Initiates password reset procedure"
+                    responses:
+                        204:
+                            description: "Password reset request successfully initiated"
+
+    App\Dto\User\RenewUserConfirmation:
+        itemOperations: {}
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                method: 'GET'
+                swagger_context:
+                    tags: ["Connexion"]
+                    summary: "Do nothing [ADMIN ONLY]"
+            post:
+                method: POST
+                path: /pub/renew-user-confirmation
+                access_control: "is_anonymous()"
+                swagger_context:
+                    tags: ["Connexion"]
+                    summary: "Send again the confirmation user email"
+                    responses:
+                        204:
+                            description: "Email confirmation request successfully initiated"
+
+    App\Dto\User\ResetPasswordConfirmation:
+        itemOperations: {}
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                method: 'GET'
+                swagger_context:
+                    tags: ["Connexion"]
+                    summary: "Do nothing [ADMIN ONLY]"
+            post:
+                method: POST
+                path: /pub/reset-password-confirmation
+                access_control: "is_anonymous()"
+                swagger_context:
+                    tags: ["Connexion"]
+                    summary: "Enter your new password"
+                    responses:
+                        204:
+                            description: "Password change request successfully initiated"
+

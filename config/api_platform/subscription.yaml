@@ -1,0 +1,37 @@
+resources:
+    App\Entity\Subscription:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["subscriptionRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            delete:
+                access_control: "is_granted('ROLE_ADMIN')"
+                swagger_context:
+                    summary: "Removes the Subscription resource. [ADMIN ONLY]"
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                normalization_context:
+                    groups: ["subscriptionMiniRead"]
+                swagger_context:
+                    summary: "Retrieves the collection of Subscription resources. [ADMIN ONLY]"
+                    tags: ["Stripe"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["subscriptionWrite"]
+            createCustomer:
+                method: "POST"
+                path: /stripe/subscribe
+                controller: App\Controller\StripeCreateCustomerAction
+                denormalization_context:
+                    groups: ["none"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Create customer stripee"
+                    tags: ["Stripe"]

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="global" datatype="plaintext" source-language="en" target-language="en">
+    <body>
+      <trans-unit id="push.userinvitedproject.subtitle" resname="push.userinvitedproject.subtitle">
+        <source xml:lang="en">group %{project}</source>
+        <target xml:lang="en">group %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinvitedproject.body" resname="push.userinvitedproject.body">
+        <source xml:lang="en">has sent you an invitation</source>
+        <target xml:lang="en">has sent you an invitation</target>
+      </trans-unit>
+
+      <trans-unit id="push.userremindermessage.subtitle" resname="push.userremindermessage.subtitle">
+        <source xml:lang="en">group %{project}</source>
+        <target xml:lang="en">group %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userremindermessage.body" resname="push.userremindermessage.body">
+        <source xml:lang="en">Has just sent you a reminder about a message</source>
+        <target xml:lang="en">Has just sent you a reminder about a message</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreminderaction.body" resname="push.userreminderaction.body">
+        <source xml:lang="en">Reminder received!</source>
+        <target xml:lang="en">Reminder received!</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.subtitle" resname="push.usercommentedmessage.subtitle">
+        <source xml:lang="en">group %{project}</source>
+        <target xml:lang="en">group %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodysender" resname="push.usercommentedmessage.bodysender">
+        <source xml:lang="en">Commented on your question, Subject %{subject}</source>
+        <target xml:lang="en">Commented on your question, Subject %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodyrecipient" resname="push.usercommentedmessage.bodyrecipient">
+        <source xml:lang="en">Commented on a question in the subject %{subject}</source>
+        <target xml:lang="en">Commented on a question in the subject %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodycopy" resname="push.usercommentedmessage.bodycopy">
+        <source xml:lang="en">Has put you in copy of a comment in the subject %{subject}</source>
+        <target xml:lang="en">Has put you in copy of a comment in the subject %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedanswer.subtitle" resname="push.userreceivedanswer.subtitle">
+        <source xml:lang="en">group %{project}</source>
+        <target xml:lang="en">group %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedanswer.body" resname="push.userreceivedanswer.body">
+        <source xml:lang="en">Has just replied to your message, Subject %{subject}</source>
+        <target xml:lang="en">Has just replied to your message, Subject %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedansweraction.body" resname="push.userreceivedansweraction.body">
+        <source xml:lang="en">Has just validated your proposal</source>
+        <target xml:lang="en">Has just validated your proposal</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedansweractionrefus.body" resname="push.userreceivedansweractionrefus.body">
+        <source xml:lang="en">Has just rejected your proposal</source>
+        <target xml:lang="en">Has just rejected your proposal</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedmessage.subtitle" resname="push.userreceivedmessage.subtitle">
+        <source xml:lang="en">group %{project} - ORGANIZED</source>
+        <target xml:lang="en">group %{project} - ORGANIZED</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedmessage.body" resname="push.userreceivedmessage.body">
+        <source xml:lang="en">Has sent you a message in the subject %{subject}</source>
+        <target xml:lang="en">Has sent you a message in the subject %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedmessageaction.body" resname="push.userreceivedmessageaction.body">
+        <source xml:lang="en">Has just sent you a proposal</source>
+        <target xml:lang="en">Has just sent you a proposal</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercopymessage.subtitle" resname="push.usercopymessage.subtitle">
+        <source xml:lang="en">group %{project} - ORGANIZED</source>
+        <target xml:lang="en">group %{project} - ORGANIZED</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercopymessage.body" resname="push.usercopymessage.body">
+        <source xml:lang="en">Has put you in copy of a message in the subject %{subject}</source>
+        <target xml:lang="en">Has put you in copy of a message in the subject %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinstantmessage.subtitle" resname="push.userinstantmessage.subtitle">
+        <source xml:lang="en">group %{project} - INSTANT</source>
+        <target xml:lang="en">group %{project} - INSTANT</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinstantmessage.body" resname="push.userinstantmessage.body">
+        <source xml:lang="en">Has sent you a message</source>
+        <target xml:lang="en">Has sent you a message</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercopyansweredmessage.subtitle" resname="push.usercopyansweredmessage.subtitle">
+        <source xml:lang="en">group %{project} - ORGANIZED</source>
+        <target xml:lang="en">group %{project} - ORGANIZED</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercopyansweredmessage.body" resname="push.usercopyansweredmessage.body">
+        <source xml:lang="en">Has just put you in copy of their reply</source>
+        <target xml:lang="en">Has just put you in copy of their reply</target>
+      </trans-unit>
+
+      <trans-unit id="push.actionreceive.body" resname="push.actionreceive.body">
+        <source xml:lang="en">Has just assigned you a new task</source>
+        <target xml:lang="en">Has just assigned you a new task</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,375 @@
+resources:
+    App\Entity\Project:
+        iri: http://schema.org/CreativeWork
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["oneProjectRead","projectRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+                swagger_context:
+                    summary: "Get one project by id"
+            getOneProject:
+                method: 'GET'
+                path: /projects/{id}/oneproject
+                controller: App\Controller\GetOneProjectAction
+                defaults:
+                    _api_receive: false
+                normalization_context:
+                    groups: ["oneProjectRead", "tagMiniRead", "userProjectOne"]  # Utilisez ce groupe pour limiter les champs retournés
+                swagger_context:
+                    summary: "Get one project with selected fields"
+            getPayloadCopy:
+                method: 'GET'
+                path: /projects/{id}/payload
+                controller: App\Controller\GetProjectPayloadAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Get payload copy"
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["projectUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+
+            updatepicture:
+                method: 'POST'
+                path: /projects/{id}/image
+                controller: App\Controller\LinkFileToProjectAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["imageAttach"]
+                swagger_context:
+                    summary: "Update project image"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "Get all projects"
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["projectWrite"]
+            updateprofile:
+                method: 'POST'
+                path: /project/{id}/profil
+                controller: App\Controller\LinkFileToProjectAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["imageAttach"]
+                swagger_context:
+                    summary: "Update project profil picture"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            notifications:
+                method: "GET"
+                path: /notifications
+                controller: App\Controller\GetNotificationsAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Post document"
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            fullprojects:
+                method: "GET"
+                path: /fullprojects
+                controller: App\Controller\GetFullProjectsAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'offset', type: 'string', in: 'query', required: false }
+                        - { name: 'limit', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            allprojects:
+                method: "GET"
+                path: /allprojects
+                controller: App\Controller\GetProjectsIdsAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Post document"
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projectsnotifed:
+                method: "GET"
+                path: /projectsnotifed
+                controller: App\Controller\GetProjectsNotifiedAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            notifedinstant:
+                method: "GET"
+                path: /notifedinstant
+                controller: App\Controller\GetNotifiedInstantAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            notifedstructured:
+                method: "GET"
+                path: /notifedstructured
+                controller: App\Controller\GetNotifiedStructuredAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projectsprivate:
+                method: "GET"
+                path: /projectsprivate
+                controller: App\Controller\GetProjectsPrivateAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projectsnotanswered:
+                method: "GET"
+                path: /projectsnotanswered
+                controller: App\Controller\GetProjectsNotAnsweredAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projects-message:
+                method: "GET"
+                path: /projectsmessage
+                controller: App\Controller\GetProjectsMessageAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMessage"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projects-docs:
+                method: "GET"
+                path: /projectsdocs
+                controller: App\Controller\GetProjectsDocsAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMessage"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projects-inst-docs:
+                method: "GET"
+                path: /projectsinstdocs
+                controller: App\Controller\GetProjectsInsDocsAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMessage"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projects-transfert:
+                method: "GET"
+                path: /projectstransfert
+                controller: App\Controller\GetProjectsTransfertAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMessage"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                        - { name: 'offset', type: 'string', in: 'query', required: false }
+                        - { name: 'limit', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projects-instant:
+                method: "GET"
+                path: /projectsinstant
+                controller: App\Controller\GetProjectsInstantAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["projectMessage"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'start', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            projectspart:
+                method: "GET"
+                path: /projectspart
+                controller: App\Controller\GetProjectsByPositionIdsAction
+                normalization_context:
+                    groups: ["projectMiniRead", "userProjectMiniRead", "userMiniRead"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'offset', type: 'string', in: 'query', required: false }
+                        - { name: 'limit', type: 'string', in: 'query', required: false }
+            createcsv:
+                method: "POST"
+                path: /fromcsv
+                controller: App\Controller\CreateProjectCSVAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["projectWrite"]
+                swagger_context:
+                    summary: "create project csv"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            dupproject:
+                method: "POST"
+                path: /dupproject
+                controller: App\Controller\DuppProjectAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["projectWrite"]
+                swagger_context:
+                    summary: "create project csv"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            projectsabc:
+                method: "GET"
+                path: /projectsabc
+                controller: App\Controller\GetProjectsABCAction
+                normalization_context:
+                    groups: ["projectMiniRead", "userProjectMiniRead", "userMiniRead"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'offset', type: 'string', in: 'query', required: false }
+                        - { name: 'limit', type: 'string', in: 'query', required: false }
+            projects:
+                method: "GET"
+                path: /project-exists
+                controller: App\Controller\ExistProjectAction
+                normalization_context:
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "verify if project exists"
+                    parameters:
+                        - { name: 'libelle', type: 'string', in: 'query', required: false }
+            private-projects:
+                method: "GET"
+                path: /private-exists
+                controller: App\Controller\ExistPrivateAction
+                normalization_context:
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "verify if project one2one exists"
+                    parameters:
+                        - { name: 'email', type: 'string', in: 'query', required: false }
+            notifandroid:
+                method: "GET"
+                path: /send-android
+                controller: App\Controller\SendAndroidNotifAction
+                normalization_context:
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "verify if project exists"
+                    parameters:
+                        - { name: 'libelle', type: 'string', in: 'query', required: false }
+            sendmail:
+                method: "GET"
+                path: /send-mail
+                controller: App\Controller\SendMailAction
+                normalization_context:
+                    groups: ["projectMiniRead", "userMiniRead", "userProjectMiniRead", "tagMiniRead", "messageRead"]
+                swagger_context:
+                    summary: "verify if project exists"
+                    parameters:
+                        - { name: 'libelle', type: 'string', in: 'query', required: false }

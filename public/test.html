@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no">
+    <meta charset="utf-8">
+    <title>Complex icons</title>
+    <style>
+      /* Always set the map height explicitly to define the size of the div
+       * element that contains the map. */
+      #map {
+        height: 100%;
+      }
+      /* Optional: Makes the sample page fill the window. */
+      html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+    </style>
+  </head>
+  topissime
+  <body>
+    <script>
+      // The subscriber subscribes to updates for the https://example.com/foo topic
+      // and to any topic matching https://example.com/books/{name}
+      const url = new URL('http://localhost:3000/hub');
+      url.searchParams.append('topic', 'http://localhost:8080/api/projects/14732c73-f0f8-48c2-916e-05b0f86a4168');
+      // url.searchParams.append('topic', 'https://theface.applize.fr/api/users/a6028422-babb-44d1-9d5f-dbea482ee46c2');
+
+      const eventSource = new EventSource(url);
+
+      // The callback will be called every time an update is published
+      eventSource.onmessage = e => console.log(e); // do something with the payload
+    </script>
+  </body>
+</html>

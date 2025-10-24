@@ -1,0 +1,24 @@
+resources:
+    App\Entity\help:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ['helpRead']
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                denormalization_context:
+                    groups: ["helpUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["helpRead"]
+                swagger_context:
+                    summary: "Get all help messages"
+            post:
+                denormalization_context:
+                    groups: ["helpWrite"]

@@ -1,0 +1,315 @@
+    # Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
+parameters:
+    locale:                         'fr'
+    app_email_name:                 'Face2faces'
+    app_pwd_reset_confirmation_ttl: '1440' #minutes
+    app_pwd_reset_renew_ask_ttl:    '1' #minutes
+    app_confirmation_request_ttl:   '60' #minutes
+    app_admin:                      'contact@facework.fr'
+    app_email:                      'contact@face2faces.fr'
+    app_client_url:                 '%env(APP_CLIENT_URL)%'
+    api_url:                        '%env(API_URL)%'
+    paiement_allow: '%env(bool:PAIEMENT_ALLOW)%'
+    uri_reset_password:             '/reset/token/'
+    uri_login:                      '/login'
+    #uri_confirmation_registration:  '/#/acitivateAccount/'
+    uri_confirmation_registration:  '/login/'
+    #uri_message:                    '/#/project/details/{idproject}/{idmessage}/{type}'
+    uri_message:                    '/redirect?details&project={idproject}&message={idmessage}&type={type}'
+    uri_action:                     '/#/faceTofacesProposal/details/{idproject}/{number}/{type}'
+    uri_meeting:                    '/#/faceTofacesReunion/details/{idproject}/{number}/{type}'
+    uri_action_notif:               '/notifsActionsBis'
+    #uri_mobile_app:                '/api/pub/app'
+    uri_mobile_app:                 '/api/pub/app?url=facework://main/'
+    uri_mobile_com:                 '/api/pub/app?url=facework://main/project?'
+    uri_mobile_action:              '/api/pub/app?url=facework://main/action?'
+    uri_mobile_meeting:             '/api/pub/app?url=facework://main/reunion?'
+    uri_mobile_params:             '{idproject}/{number}/{type}'
+    stripe_key_dev:                 '%env(STRIPE_KEY_DEV)%'
+    #env(MERCURE_PUBLISH_URL): ''
+    #env(MERCURE_JWT_SECRET): ''
+
+rms_push_notifications:
+    ios:
+        timeout: 60 # Seconds to wait for connection timeout, default is 60
+        sandbox: false
+        # pem: '%kernel.project_dir%/config/push/development_com.face2faces.faceandyou.pem'
+        # pem: '%kernel.project_dir%/config/push/production_com.face2faces.faceandyou.pem'
+        pem: '%kernel.project_dir%/config/push/key.pem'
+        passphrase: ''
+#'%kernel.project_dir%/%env(JWT_PRIVATE_KEY_PATH)%'
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        public: false       # Allows optimizing the container by removing unused services; this also means
+                            # fetching services directly from the container via $container->get() won't work.
+                            # The best practice is to be explicit about your dependencies anyway.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/*'
+        exclude: '../src/{Entity,Migrations,Tests}'
+
+    # controllers are imported separately to make sure services can be injected
+    # as action arguments even if you don't extend any base controller class
+    App\Controller\:
+        resource: '../src/Controller'
+        tags: ['controller.service_arguments']
+
+    App\EventSubscriber\MessageInstantSubscriber:
+        tags:
+            - { name: kernel.event_subscriber }
+    # App\EventSubscriber\UserDtoSubscriber:
+    #     arguments:
+    #         - App\Repository\UserRepository
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones
+
+    App\EventListener\UserFilterConfigurator:
+        tags:
+            - { name: kernel.event_listener, event: kernel.request, priority: 5 }
+        autoconfigure: false
+
+    App\Swagger\DocumentationNormalizer:
+        decorates: 'api_platform.swagger.normalizer.documentation'
+        arguments: [ '@App\Swagger\DocumentationNormalizer.inner' ]
+        autoconfigure: false
+
+    App\EventListener\DeserializeListener:
+        tags:
+            - { name: 'kernel.event_listener', event: 'kernel.request', method: 'onKernelRequest', priority: 2 }
+        # Autoconfiguration must be disabled to set a custom priority
+        autoconfigure: false
+        decorates: 'api_platform.listener.request.deserialize'
+        arguments:
+            $decorated: '@App\EventListener\DeserializeListener.inner'
+
+    App\Filter\OrSearchFilter:
+
+    App\Filter\OrSearchFilterInst:
+
+    App\Filter\InstMessageFilter:
+
+    App\Filter\CustomPaginationFilter:
+        tags:
+            - { name: 'api_platform.filter', id: 'custom_pagination_filter' }
+
+    App\Filter\OrExtensionfileFilter:
+        arguments:
+            $properties: ['extensionfile']
+        tags:
+            - { name: 'api_platform.filter' }
+
+    App\Filter\MessageFilter:
+        # Uncomment only if autoconfiguration isn't enabled
+        #tags: [ 'api_platform.filter' ]
+    App\EntityListener\MessageListener:
+        arguments: [ '@event_dispatcher' ]
+        tags: 
+            - { name: doctrine.orm.entity_listener }
+    App\EntityListener\PaymentListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+    App\EntityListener\HelpListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+    App\EntityListener\CopyListener:
+        arguments: [ '@event_dispatcher' ]
+        tags: 
+            - { name: doctrine.orm.entity_listener }
+    
+    App\EntityListener\MessageInstantListener:
+        arguments: [ '@event_dispatcher' ]
+        tags: 
+            - { name: doctrine.orm.entity_listener }
+
+    App\EntityListener\DrivefileListener:
+        arguments: 
+            $imagine: '@liip_imagine.imagick'
+        tags: 
+            - { name: doctrine.orm.entity_listener }
+
+    App\EntityListener\FilegenericinstantListener:
+        arguments: 
+            $imagine: '@liip_imagine.imagick'
+        tags: 
+            - { name: doctrine.orm.entity_listener }
+                
+    App\EntityListener\ActionListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+
+    App\EntityListener\ProjectListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+
+    App\EntityListener\UserProjectListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+
+    App\EntityListener\UserTagListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+
+    App\EntityListener\UserFileListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+            
+    App\EntityListener\UserCompanyListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+            
+    App\EntityListener\ExportRequestListener:
+        arguments: [ '@event_dispatcher' ]
+        tags:
+            - { name: doctrine.orm.entity_listener }
+
+    App\Serializer\AdminContextBuilder:
+        decorates: 'api_platform.serializer.context_builder'
+        arguments: [ '@App\Serializer\AdminContextBuilder.inner' ]
+        autoconfigure: false
+
+    App\Serializer\UserAttributeNormalizer:
+        arguments: [ '@security.token_storage' ]
+        tags:
+            - { name: 'serializer.normalizer', priority: 10 }
+
+
+    App\Doctrine\MessageExtension:
+        tags:
+        - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+        - { name: api_platform.doctrine.orm.query_extension.item }
+
+    App\Doctrine\MessageInstantExtension:
+        arguments: 
+            $tokenStorage: '@security.token_storage'
+            $checker: '@security.authorization_checker'
+            $entityManager: '@doctrine.orm.entity_manager'
+            $requestStack: '@request_stack'
+        tags:
+        - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+        - { name: api_platform.doctrine.orm.query_extension.item }
+
+    App\Doctrine\MyContactsExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+
+    App\Doctrine\ProjectExtension:
+        tags:
+        - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+        - { name: api_platform.doctrine.orm.query_extension.item }
+
+    App\Doctrine\DrivefileExtension:
+        tags:
+        - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+        - { name: api_platform.doctrine.orm.query_extension.item }
+
+    App\Doctrine\FilegenericExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 9 }
+
+    App\Doctrine\FilegenericinstantExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 9 }
+
+
+    App\Doctrine\PadExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+            - { name: api_platform.doctrine.orm.query_extension.item }
+
+    App\Doctrine\UserProjectExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+            - { name: api_platform.doctrine.orm.query_extension.item }
+
+    App\Doctrine\CompanyExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+            - { name: api_platform.doctrine.orm.query_extension.item }
+            
+    App\Doctrine\PaymentExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+            - { name: api_platform.doctrine.orm.query_extension.item }
+
+    App\Doctrine\UserCompanyExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 100 }
+            - { name: api_platform.doctrine.orm.query_extension.item }
+                  
+    App\Filter\SupportUnderscoreSearchFilter: ~
+
+
+    Liip\ImagineBundle\Service\FilterService:
+        alias: 'liip_imagine.service.filter'
+
+    # App\Services\AppPush:
+    #     arguments: ['@rms_push_notifications.ios']
+    #     public: false
+        
+    RMS\PushNotificationsBundle\Service\OS\AppleNotification: '@rms_push_notifications.ios'
+
+    App\Security\MessageVoter:
+        tags:
+            - { name: security.voter }
+        public: false
+
+    App\Security\MessageInstantVoter:
+        tags:
+            - { name: security.voter }
+        public: false
+
+    App\Security\ConfigurationVoter:
+        tags:
+            - { name: security.voter }
+        public: false
+
+    App\Security\UserVoter:
+        tags:
+            - { name: security.voter }
+        public: false
+
+    App\Security\CopyVoter:
+        tags:
+            - { name: security.voter }
+        public: false
+
+    App\Security\FilegenericVoter:
+        tags:
+            - { name: security.voter }
+        public: false
+
+    App\Security\ProjectVoter:
+        tags:
+            - { name: security.voter }
+        public: false
+
+    App\Security\QuickanswerVoter:
+        tags:
+        - { name: security.voter }
+        public: false
+
+    App\Security\TagVoter:
+        tags:
+        - { name: security.voter }
+        public: false
+
+    App\Security\UserProjectVoter:
+        tags:
+        - { name: security.voter }
+        public: false
+

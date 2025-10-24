@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'export.user.intro'|trans }}{% endblock %}
+
+{% set intro       = 'export.user.intro'|trans %}
+{% set buttontexte = 'export.user.buttontexte'|trans %}
+{% set buttonurl   = urlmessage %}
+{% set buttonurlweb   =  'web' %}
+
+{% block content %}
+    {{ 'export.user.body'|trans({'%{username}': recipient.givenName})|raw }}
+{% endblock %}

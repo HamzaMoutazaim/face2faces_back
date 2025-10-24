@@ -1,0 +1,42 @@
+# Default values for api.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+env: dev
+debug: '1'
+secret: ChangeMe
+
+apienv:
+  corsAllowOrigin: '["https://faceweb.applize.fr", "https://face.applize.fr", "https://theface.applize.fr", "http://theface.applize.fr","http://faceadmin.applize.fr","https://faceadmin.applize.fr","http://localhost:3000","http://localhost:4200", "https://app.faceandyou.com", "https://neoface.app", "https://admin.neoface.app", "https://api.neoface.app"]'
+  connectionDbName: -instances=faceandyou-225219:us-central1:faceandyou=tcp:5432
+
+php:
+  repository: git.applize.fr:4567/faceandyou/api/php
+  tag: latest
+  pullPolicy: Always
+  replicaCount: 1
+
+nginx:
+  repository: git.applize.fr:4567/faceandyou/api/nginx
+  tag: latest
+  pullPolicy: Always
+  replicaCount: 1
+
+varnish:
+  enabled: true
+  repository: git.applize.fr:4567/faceandyou/api/varnish
+  tag: latest
+  pullPolicy: Always
+  replicaCount: 1
+
+postgresql:
+  enabled: false
+  url: pgsql://faceandyouuser:gwgAoPtKBKN7vD@127.0.0.1:5432/faceandyou?serverVersion=9.6
+#   imageTag: 10-alpine
+#   postgresqlUsername: api-platform
+#   postgresqlPassword: ChangeMe
+#   postgresqlDatabase: api
+#   persistence:
+#     enabled: false
+#   image:
+#     tag: 9.6

@@ -1,0 +1,52 @@
+resources:
+    App\Entity\Drivefile:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["fileRead", "fileMiniRead"]
+            denormalization_context:
+                groups: ["fileWrite", "copyWrite"]
+            force_eager: false
+        itemOperations:
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["fileUpdate"]
+                swagger_context:
+                    summary: "The author of the file, the administrator or the creator of the file have the right to update a file"
+                    responses:
+                        403:
+                            description: "The file is already"
+            get:
+                swagger_context:
+                    summary: "The creator of the file has the right to call this service."
+            delete:
+                swagger_context:
+                    summary: "Delete a file. Only The admin or the creator of the file can delete it.
+                    If you delete a file it will cascade delete all informations attached to it"
+
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["fileRead", "fileAdminRead"]
+                swagger_context:
+                    summary: "Retrieves the collection of files resources. [ADMIN ONLY]"
+            post:
+                method: "POST"
+                path: /filedrive
+                controller: App\Controller\CreateFileDriveAction
+                defaults:
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["fileWrite"]
+                swagger_context:
+                    summary: "Post document"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+                       
+            #post:
+            #    denormalization_context:
+             #       groups: ["fileWrite"]
+            

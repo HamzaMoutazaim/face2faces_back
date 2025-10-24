@@ -1,0 +1,62 @@
+resources:
+    App\Entity\Tag:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["tagRead", "userTagRead"]
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                normalization_context: 
+                    groups: ["tagMiniRead"]
+                denormalization_context:
+                    groups: ["tagUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+                output: false
+        collectionOperations:
+            get:
+                access_control: "is_granted('ROLE_ADMIN')"
+                normalization_context: 
+                    groups: ["tagMiniRead"]
+                swagger_context:
+                    summary: "Retrieves the collection of Tag resources. [ADMIN ONLY]"
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["tagWrite", "tagRead", "userTagRead"]
+            usersubjects:
+                method: "GET"
+                path: /usersubjects
+                controller: App\Controller\GetUserSubjectsAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["tagRead", "userTagRead"]
+                swagger_context:
+                    summary: "Post document"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                    consumes:
+                    - "multipart/form-data"
+                    - "application/json"
+                    - "application/ld+json"
+            put_custom:
+                method: 'POST'
+                path: /tags/{id}/with-users
+                controller: App\Controller\UpdateTagWithUsersAction
+                defaults:
+                    _api_receive: false
+                normalization_context: 
+                    groups: ["tagRead", "userTagRead"]
+                swagger_context:
+                    summary: "Update tag name and its users"
+                    parameters:
+                        - { name: 'libelle', in: 'query', type: 'string', required: true }
+                        - { name: 'usersid', in: 'query', type: 'array', items: { type: 'string' }, required: false }
+                    consumes:
+                        - "multipart/form-data"
+                        - "application/json"
+                        - "application/ld+json"

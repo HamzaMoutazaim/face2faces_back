@@ -1,0 +1,16 @@
+{{- if .Values.postgresql.url}}
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nfs
+  labels:
+     app: pv-uploads
+spec:
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteMany
+  nfs:
+    server: nfs-server.faceandyoudev.svc.cluster.local
+    path: "/"
+{{- end }}

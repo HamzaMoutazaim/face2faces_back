@@ -1,0 +1,47 @@
+resources:
+    App\Entity\Configuration:
+        iri: http://schema.org/PropertyValue
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["configurationRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+                swagger_context:
+                    summary: "Get configuration resource if the current user own that configuration."
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["configurationUpdate"]
+                swagger_context:
+                    summary: "Update configuration resource if the current user own that configuration."
+            delete:
+                access_control: "is_granted('ROLE_ADMIN')"
+                swagger_context:
+                    summary: "Removes the Configuration resource. [ADMIN ONLY]"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["configurationMiniRead"]
+                swagger_context:
+                    summary: "Retrieves the collection of Configuration resources of the current user."
+            usersInvited: 
+                method: 'GET'
+                path: /users-invited
+                controller: App\Controller\GetUsersInvitedAction
+                normalization_context:
+                    groups: ["configurationMiniRead"]
+                swagger_context:
+                    summary: "This service will show all the users invited by campany"
+            post:
+                method: 'POST'
+                path: /configurations
+                controller: App\Controller\PostConfigurationsAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context: 
+                    groups: ["configurationWrite"]
+                swagger_context:
+                    summary: "Create a new configuration row or update it if the key already exists for the current user"

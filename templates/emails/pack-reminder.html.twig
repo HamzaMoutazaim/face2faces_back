@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.packreminder.intro'|trans }}{% endblock %}
+
+{% set intro       = 'email.packreminder.intro'|trans %}
+{% set buttontexte = 'email.packreminder.buttontexte'|trans %}
+{% set buttonurl   = urlmessage %}
+{% set buttonurlweb   =  'web' %}
+
+{% block content %}
+    {{ 'email.packreminder.body'|trans({'%{username}': recipient.givenName })|raw }}
+{% endblock %}

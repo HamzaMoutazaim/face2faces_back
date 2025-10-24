@@ -1,0 +1,409 @@
+resources:
+    App\Entity\Message:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead"]
+            denormalization_context:
+                groups: ["messageWrite", "questionWrite", "commentWrite", "answerWrite", "copyWrite", "tagWrite", "filegenericWrite"]
+            force_eager: false
+        itemOperations:
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["messageUpdate", "questionWrite"]
+                swagger_context:
+                    summary: "The author of the message, the administrator or the creator of the project have the right to update a message"
+                    responses:
+                        403:
+                            description: "The message is already answered"
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+                swagger_context:
+                    summary: "A member who accepted the project (STATUS : ACCEPTED) has the right to call this service. If the message is not private or if the message is private
+                    and the user is linked on it as a recipient or copy"
+            delete:
+                access_control: "is_granted('DELETE', object)"
+                swagger_context:
+                    summary: "Delete a message. Only The admin or the creator of the project can delete a message in the project.
+                    If you delete a message it will cascade delete all informations attached to it (Answer, Filegeneric, comment, copy, recall)
+                    without the Tag"
+            linktags:
+                method: 'PUT'
+                path: /messages/{id}/tags
+                controller: App\Controller\LinkTagsToMessageAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["tagAttach"]
+                swagger_context:
+                    summary: "Attach/create tag to message. The author of the message, the administrator or the creator of the project have the right to update a message"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            linkcopies:
+                method: 'PUT'
+                path: /messages/{id}/copies
+                controller: App\Controller\LinkCopiesToMessageAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["copyAttach"]
+                swagger_context:
+                    summary: "Attach copies to message. The author of the message, the administrator or the creator of the project have the right to update a message"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            engagement:
+                method: 'POST'
+                path: /messages/{id}/transfert
+                controller: App\Controller\MessageTransfertAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Transfert message by email"
+                    parameters:
+                        - { name: 'id', type: 'string', in: 'path' }
+            diseable:
+                method: 'POST'
+                path: /messages/{id}/disable
+                controller: App\Controller\MessageDisabledAction
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead"]
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Disable question"
+                    parameters:
+                        - { name: 'id', type: 'string', in: 'path', required: true }
+            linkfiles:
+                method: 'POST'
+                path: /messages/{id}/files
+                controller: App\Controller\LinkFilesToMessageAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["fileAttach"]
+                swagger_context:
+                    summary: "Upload files to message. The author of the message, the administrator or the creator of the project have the right to update a message"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+            lastproposition:
+                method: 'GET'
+                path: /messages/{id}/last-proposition
+                controller: App\Controller\GetLastPropositionAction
+                defaults: 
+                    _api_receive: false
+                normalization_context:
+                    groups: ["messageMiniRead"]
+                swagger_context:
+                    summary: "Attach/create tag to message. The author of the message, the administrator or the creator of the project have the right to update a message"
+        collectionOperations:
+            get: 
+                path: /journal
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                swagger_context:
+                    summary: "This service will show all the messages (at question level) of all projects that you belong and have accepted their invitations (STATUS : ACCEPTED). Except for private
+                    message if your are not recipient or copy of these messages"
+
+            messages:
+                path: /messages
+                method: 'GET'
+                normalization_context:
+                    groups: ["messageMiniRead", "messageExtraMiniRead", "commentExtraRead", "userMiniRead", "messageCopy","copyMiniRead", "tagMiniRead", "projectCaption", "actionExtraRead"]
+                swagger_context:
+                    summary: "This service will show all the flat messages of all projects that you belong and have accepted their invitations (STATUS : ACCEPTED). Except for private
+                                message if your are not recipient or copy of these messages"
+            post:
+                path: /journal
+                access_control: "is_granted('ROLE_ADMIN')"
+                denormalization_context:
+                    groups: ["messageWrite", "questionWrite", "copyWrite", "tagWrite", "filegenericWrite"]
+                    enable_max_depth: true
+                swagger_context:
+                    summary: "Post message to a project [ADMIN ONLY]"
+            postquestions:
+                access_control: "is_granted('CREATE', object)"
+                method: "POST"
+                path: /questions
+                denormalization_context:
+                    groups: ["messageWrite", "questionWrite", "copyWrite", "tagWrite", "filegenericWrite"]
+                swagger_context:
+                    summary: "A user who belong to a project and have accepted the project (STATUS: ACCEPTED) have the right to post a Question in that project"
+            postgeneral:
+                access_control: "is_granted('ROLE_USER')"
+                method: "POST"
+                path: /general
+                controller: App\Controller\AddGeneralMsgAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["messageMiniRead"]
+                swagger_context:
+                    summary: "Add general message"
+            postanswers:
+                access_control: "is_granted('CREATE', object)"
+                method: "POST"
+                path: /answers
+                denormalization_context:
+                    groups: ["messageWrite", "answerWrite", "copyWrite", "tagWrite", "filegenericWrite"]
+                swagger_context:
+                    summary: "To post an answer, the user must be the recipient of the question and have accepted the project who belong that question.
+                    The question must not be disabled (isMessageDisabled: FALSE) and should not have already an answer (isMessageAnswered: TRUE)"
+            postcomments:
+                access_control: "is_granted('CREATE', object)"
+                method: "POST"
+                path: /comments
+                denormalization_context:
+                    groups: ["messageWrite", "commentWrite", "copyWrite", "tagWrite", "filegenericWrite", "tagAttach"]
+                swagger_context:
+                    summary: "A user who belong to a project and have accepted the project (STATUS: ACCEPTED) have the right to post a Comment.
+                    Only a message type QUESTION must accept a comment, The QUESTION must have the comment activated (isCommentActivated : TRUE) "
+                    responses:
+                        403:
+                            description: "The comments is not authorized in this message"
+            notifsender:
+                method: "GET"
+                path: /sentnotif
+                controller: App\Controller\SendNotifAction
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                swagger_context:
+                    summary: "Get notif sender"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'pageIndex', type: 'string', in: 'query', required: false }
+                        - { name: 'perPage', type: 'string', in: 'query', required: false }
+            notified:
+                method: 'GET'
+                path: /notified
+                controller: App\Controller\GetnotifiedAction
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                swagger_context:
+                    summary: "Get messages notified"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'pageIndex', type: 'string', in: 'query', required: false }
+                        - { name: 'perPage', type: 'string', in: 'query', required: false }
+            notanswernotified:
+                method: 'GET'
+                path: /notansweredmsg
+                controller: App\Controller\GetNotAnsweredMessagesAction
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                swagger_context:
+                    summary: "Get messages notified"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'pageIndex', type: 'string', in: 'query', required: false }
+                        - { name: 'perPage', type: 'string', in: 'query', required: false }
+            allnotif:
+                method: "GET"
+                path: /allnotif
+                controller: App\Controller\AllNotifAction
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                swagger_context:
+                    summary: "Get notif sender"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'pageIndex', type: 'string', in: 'query', required: false }
+                        - { name: 'perPage', type: 'string', in: 'query', required: false }
+            allglobalnotif:
+                method: "GET"
+                path: /allglobalnotif
+                controller: App\Controller\AllGlobalNotifAction
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                swagger_context:
+                    summary: "Get notif sender"
+                    parameters:
+                        - { name: 'pageIndex', type: 'string', in: 'query', required: false }
+                        - { name: 'perPage', type: 'string', in: 'query', required: false }
+            notanswerednotif:
+                method: "GET"
+                path: /notanswerednotif
+                controller: App\Controller\AllNotifNotAansweredAction
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                swagger_context:
+                    summary: "Get notif sender"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'pageIndex', type: 'string', in: 'query', required: false }
+                        - { name: 'perPage', type: 'string', in: 'query', required: false }
+            totalnotif:
+                method: "GET"
+                path: /totalnotif
+                controller: App\Controller\TotalNotifAction
+                normalization_context:
+                    groups: ["messageRead", "userMiniRead", "copyMiniRead", "tagMiniRead", "filegenericMiniRead", "recallMiniRead", "messageActionRead", "actionMiniRead", "messsageProject", "projectCaption"]
+                swagger_context:
+                    summary: "Get notif sender"
+                    parameters:
+                        - { name: 'pageIndex', type: 'string', in: 'query', required: false }
+                        - { name: 'perPage', type: 'string', in: 'query', required: false }
+            usermanagers:
+                method: "GET"
+                path: /user-managers
+                controller: App\Controller\GetUserManagersAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all managers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+            userporters:
+                method: "GET"
+                path: /user-porters
+                controller: App\Controller\GetUserPortersAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all porters"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+                        - { name: 'manager', type: 'string', in: 'query', required: false }
+            usertransmitters:
+                method: "GET"
+                path: /user-transmitters
+                controller: App\Controller\GetUserTransmittersAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all transmitters"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+            usertransmittersdoc:
+                method: "GET"
+                path: /user-transmittersdoc
+                controller: App\Controller\GetUserTransmittersDocAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all transmitters"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+            userreceivers:
+                method: "GET"
+                path: /user-receiver
+                controller: App\Controller\GetUserReceiversAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all receivers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+                        - { name: 'manager', type: 'string', in: 'query', required: false }
+            
+            userreceiversdoc:
+                method: "GET"
+                path: /user-receiverdoc
+                controller: App\Controller\GetUserReceiversDocAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all receivers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+                        - { name: 'manager', type: 'string', in: 'query', required: false }
+            usercopies:
+                method: "GET"
+                path: /user-copy
+                controller: App\Controller\GetUserCopyAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all receivers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+                        - { name: 'author', type: 'string', in: 'query', required: false }
+                        - { name: 'recipient', type: 'string', in: 'query', required: false }
+            usercopiesdoc:
+                method: "GET"
+                path: /user-copydoc
+                controller: App\Controller\GetUserCopyDocAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all receivers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+                        - { name: 'author', type: 'string', in: 'query', required: false }
+                        - { name: 'recipient', type: 'string', in: 'query', required: false }
+            statusmessages:
+                method: "GET"
+                path: /message-status
+                controller: App\Controller\GetMessageStatusAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all receivers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+                        - { name: 'author', type: 'string', in: 'query', required: false }
+                        - { name: 'recipient', type: 'string', in: 'query', required: false }
+                        - { name: 'copy', type: 'string', in: 'query', required: false }
+            typesdocuments:
+                method: "GET"
+                path: /type-documents
+                controller: App\Controller\GetMessagesDocumentsAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all receivers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'subject', type: 'string', in: 'query', required: false }
+                        - { name: 'author', type: 'string', in: 'query', required: false }
+                        - { name: 'recipient', type: 'string', in: 'query', required: false }
+                        - { name: 'copy', type: 'string', in: 'query', required: false }
+                        - { name: 'status', type: 'string', in: 'query', required: false }
+            typesblocs:
+                method: "GET"
+                path: /type-blocs
+                controller: App\Controller\GetMessagesBlocsAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all receivers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'status', type: 'string', in: 'query', required: false }
+            alltags:
+                method: "GET"
+                path: /all-tags
+                controller: App\Controller\GetTagsByProjectAction
+                normalization_context:
+                    groups: ["tagRead"]
+                swagger_context:
+                    summary: "Get all tags"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'typebloc', type: 'string', in: 'query', required: false }
+            alltagsdoc:
+                method: "GET"
+                path: /all-tagsdoc
+                controller: App\Controller\GetTagsByProjectDocAction
+                normalization_context:
+                    groups: ["tagRead"]
+                swagger_context:
+                    summary: "Get all tags"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'typebloc', type: 'string', in: 'query', required: false }

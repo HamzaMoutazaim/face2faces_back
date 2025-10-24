@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="global" datatype="plaintext" source-language="fr" target-language="fr">
+    <body>
+
+
+      <!-- BEGIN EXISTING USER INVITED PROJECT-->
+      <trans-unit id="push.userinvitedproject.subtitle" resname="push.userinvitedproject.subtitle">
+        <source xml:lang="fr">classeur %{project}</source>
+        <target xml:lang="fr">classeur %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinvitedproject.body" resname="push.userinvitedproject.body">
+        <source xml:lang="fr">vous a envoyé une invitation</source>
+        <target xml:lang="fr">vous a envoyé une invitation</target>
+      </trans-unit>
+
+      <trans-unit id="push.exportrequest.body" resname="push.exportrequest.body">
+        <source xml:lang="fr">Votre fichier est prêt à télécharger</source>
+        <target xml:lang="fr">Votre fichier est prêt à télécharger</target>
+      </trans-unit>
+      <!-- END EXISTING USER INVITED PROJECT -->
+
+
+      <!-- BEGIN USER REMINDER MESSAGE -->
+      <trans-unit id="push.userremindermessage.subtitle" resname="push.userremindermessage.subtitle">
+        <source xml:lang="fr">classeur %{project}</source>
+        <target xml:lang="fr">classeur %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userremindermessage.body" resname="push.userremindermessage.body">
+        <source xml:lang="fr">Vient de vous envoyer un rappel sur un message</source>
+        <target xml:lang="fr">Vient de vous envoyer un rappel sur un message</target>
+      </trans-unit>
+      <!-- END USER REMINDER MESSAGE -->
+
+
+      <trans-unit id="push.userreminderaction.body" resname="push.userreminderaction.body">
+        <source xml:lang="fr">Rappel reçu !</source>
+        <target xml:lang="fr">Rappel reçu !</target>
+      </trans-unit>
+
+
+      <!-- BEGIN USER COMMENTED MESSAGE -->
+      <trans-unit id="push.usercommentedmessage.subtitle" resname="push.usercommentedmessage.subtitle">
+        <source xml:lang="fr">classeur %{project}</source>
+        <target xml:lang="fr">classeur %{project}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodysender" resname="push.usercommentedmessage.bodysender">
+        <source xml:lang="fr">A commenté votre question, Intercalaire %{subject}</source>
+        <target xml:lang="fr">A commenté votre question, Intercalaire %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodyrecipient" resname="push.usercommentedmessage.bodyrecipient">
+        <source xml:lang="fr">A commenté une question dans le intercalaire %{subject}</source>
+        <target xml:lang="fr">A commenté une question dans le intercalaire %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.usercommentedmessage.bodycopy" resname="push.usercommentedmessage.bodycopy">
+        <source xml:lang="fr">Vous a mis en copie d'un commentaire dans le intercalaire %{subject}</source>
+        <target xml:lang="fr">Vous a mis en copie d'un commentaire dans le intercalaire %{subject}</target>
+      </trans-unit>
+      <!-- BEGIN USER COMMENTED MESSAGE -->
+
+
+      <!-- BEGIN USER RECEIVED MESSAGE -->
+      <trans-unit id="push.userreceivedanswer.subtitle" resname="push.userreceivedanswer.subtitle">
+        <source xml:lang="fr">classeur %{project}</source>
+        <target xml:lang="fr">classeur %{project}</target>
+      </trans-unit>
+      <trans-unit id="push.userreceivedanswer.body" resname="push.userreceivedanswer.body">
+        <source xml:lang="fr">Vient de répondre à votre message, Intercalaire %{subject}</source>
+        <target xml:lang="fr">Vient de répondre à votre message, Intercalaire %{subject}</target>
+      </trans-unit>
+      <!-- BEGIN USER RECEIVED MESSAGE -->
+
+
+      <!-- BEGIN USER RECEIVED MESSAGE -->
+        <trans-unit id="push.userreceivedansweraction.body" resname="push.userreceivedansweraction.body">
+          <source xml:lang="fr">Vient de valider votre proposition</source>
+          <target xml:lang="fr">Vient de valider votre proposition</target>
+        </trans-unit>
+       <!-- BEGIN USER RECEIVED MESSAGE -->
+
+
+       <!-- BEGIN USER RECEIVED MESSAGE -->
+       <trans-unit id="push.userreceivedansweractionrefus.body" resname="push.userreceivedansweractionrefus.body">
+         <source xml:lang="fr">Vient de refuser votre proposition</source>
+         <target xml:lang="fr">Vient de refuser votre proposition</target>
+       </trans-unit>
+      <!-- BEGIN USER RECEIVED MESSAGE -->
+
+
+      <!-- BEGIN USER RECEIVED MESSAGE -->
+      <!--<trans-unit id="push.userreceivedmessage.body" resname="push.userreceivedmessage.body">
+        <source xml:lang="fr">Vient de vous envoyer un message dans l'interface ORGANISÉE</source>
+        <target xml:lang="fr">Vient de vous envoyer un message dans l'interface ORGANISÉE</target>
+      </trans-unit>-->
+
+      <trans-unit id="push.userreceivedmessage.subtitle" resname="push.userreceivedmessage.subtitle">
+        <source xml:lang="fr">classeur %{project} - STRUCTURÉ</source>
+        <target xml:lang="fr">classeur %{project} - STRUCTURÉ</target>
+      </trans-unit>
+
+      <trans-unit id="push.userreceivedmessage.body" resname="push.userreceivedmessage.body">
+        <source xml:lang="fr">vous a envoyé un message dans le intercalaire %{subject}</source>
+        <target xml:lang="fr">vous a envoyé un message dans le intercalaire %{subject}</target>
+      </trans-unit>
+      <!--<trans-unit id="push.userreceivedmessage.body" resname="push.userreceivedmessage.body">
+        <source xml:lang="fr">%{project} - STRUCTURÉ</source>
+        <target xml:lang="fr">%{project} - STRUCTURÉ</target>
+      </trans-unit>-->
+      <!-- BEGIN USER RECEIVED MESSAGE -->
+
+      <!-- BEGIN USER RECEIVED MESSAGE -->
+      <trans-unit id="push.userreceivedmessageaction.body" resname="push.userreceivedmessageaction.body">
+        <source xml:lang="fr">Vient de vous envoyer une proposition</source>
+        <target xml:lang="fr">Vient de vous envoyer une proposition</target>
+      </trans-unit>
+      <!-- BEGIN USER RECEIVED MESSAGE -->
+
+      <!-- BEGIN USER COPY QUESTION MESSAGE -->
+      <trans-unit id="push.usercopymessage.subtitle" resname="push.usercopymessage.subtitle">
+        <source xml:lang="fr">classeur %{project} - STRUCTURÉ</source>
+        <target xml:lang="fr">classeur %{project} - STRUCTURÉ</target>
+      </trans-unit>
+      <trans-unit id="push.usercopymessage.body" resname="push.usercopymessage.body">
+        <source xml:lang="fr">vous a mis en copie d'un message dans l'intercalaire %{subject}</source>
+        <target xml:lang="fr">vous a mis en copie d'un message dans l'intercalaire %{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinstantmessage.subtitle" resname="push.userinstantmessage.subtitle">
+        <source xml:lang="fr">classeur %{project} - FIL</source>
+        <target xml:lang="fr">classeur %{project} - FIL</target>
+      </trans-unit>
+
+      <trans-unit id="push.userinstantmessage.body" resname="push.userinstantmessage.body">
+        <source xml:lang="fr">vous a envoyé un message</source>
+        <target xml:lang="fr">vous a envoyé un message</target>
+      </trans-unit>
+      <!--<trans-unit id="push.userinstantmessage.body" resname="push.userinstantmessage.body">
+        <source xml:lang="fr"><![CDATA[<span style='font-weight: 600;'>%{project} - FIL</span><br/>%{text}]]></source>
+        <target xml:lang="fr"><![CDATA[<span style='font-weight: 600;'>%{project} - FIL</span><br/>%{text}]]></target>
+      </trans-unit>-->
+      <!-- BEGIN USER COPY QUESTION MESSAGE -->
+
+        <!-- BEGIN USER COPY ANSWERED MESSAGE -->
+        <trans-unit id="push.usercopyansweredmessage.subtitle" resname="push.usercopyansweredmessage.subtitle">
+        <source xml:lang="fr">classeur %{project} - BLOC</source>
+        <target xml:lang="fr">classeur %{project} - BLOC</target>
+      </trans-unit>
+      <trans-unit id="push.usercopyansweredmessage.body" resname="push.usercopyansweredmessage.body">
+        <source xml:lang="fr">Vient de vous mêttre en copie de sa réponse</source>
+        <target xml:lang="fr">Vient de vous mêttre en copie de sa réponse</target>
+      </trans-unit>
+      <!-- BEGIN USER COPY ANSWERED MESSAGE -->
+
+
+       <!-- BEGIN USER COPY ANSWERED MESSAGE -->
+        <trans-unit id="push.actionreceive.body" resname="push.actionreceive.body">
+          <source xml:lang="fr">Vient de vous affecter une nouvelle tache</source>
+          <target xml:lang="fr">Vient de vous affecter une nouvelle tache</target>
+        </trans-unit>
+        <!-- BEGIN USER COPY ANSWERED MESSAGE -->
+
+
+    </body>
+  </file>
+</xliff>

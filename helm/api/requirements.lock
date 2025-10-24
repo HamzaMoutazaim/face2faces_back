@@ -1,0 +1,6 @@
+dependencies:
+- name: postgresql
+  repository: https://kubernetes-charts.storage.googleapis.com/
+  version: 3.7.1
+digest: sha256:8152596b8fdbfc3641973ea54fb8003dfdc03b70c73722f517aa0140d3c91207
+generated: 2019-01-23T14:52:34.231504+01:00

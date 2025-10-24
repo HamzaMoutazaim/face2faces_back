@@ -1,0 +1,14 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.usercsvcreated.title'|trans }}{% endblock %}
+
+{% set intro       = 'email.usercsvcreated.intro'|trans %}
+{% set buttontexte = 'email.useractivated.buttontexte'|trans %}
+{% set buttonurl = urlconfirmation %}
+{% set buttonurlmobile   = buttonurlmobile %}
+{% set buttonurlweb   = 'web' %}
+
+{% block content %}
+    {{ 'email.usercsvcreated.body'|trans({'%{username}': username, '%{email}': email, '%{plainPassword}': plainPassword})|raw }}
+{% endblock %}

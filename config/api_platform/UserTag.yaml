@@ -1,0 +1,23 @@
+resources:
+    App\Entity\UserTag:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["userTagRead", "tagMiniRead", "userMiniRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                denormalization_context:
+                    groups: ["userTagUpdate"]
+            delete:
+                #access_control: "is_granted('DELETE', object)"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["userTagMiniRead", "tagMiniRead", "userMiniRead"]
+            post:
+                #access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["userTagWrite"]

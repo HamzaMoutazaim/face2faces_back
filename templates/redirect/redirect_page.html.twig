@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirection...</title>
+    <script type="text/javascript">
+        window.onload = function() {
+            var start = new Date().getTime();
+            var mobileLink = 'facework://'; // Lien deeplink pour ouvrir l'application
+            var iosAppStoreLink = 'https://apps.apple.com/tn/app/face2faces/id1557480419?l=fr-FR'; // Lien vers l'App Store
+            var androidPlayStoreLink = 'https://play.google.com/store/apps/details?id=com.facework'; // Lien vers le Play Store
+            var fallbackLink = 'https://app.face2faces.com/'; // Lien vers le site web en cas de problème
+
+            // Vérifier le type d'appareil (mobile ou desktop)
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+            var isAndroid = /android/i.test(userAgent);
+            var isIOS = /iPhone|iPad|iPod/i.test(userAgent);
+            var isMobile = isAndroid || isIOS;
+
+            if (isMobile) {
+                // Essayer d'ouvrir l'application via deeplink
+                var iframe = document.createElement('iframe');
+                iframe.style.display = "none";
+                iframe.src = mobileLink;
+                document.body.appendChild(iframe);
+
+                // Définir un timeout pour rediriger vers l'App Store ou Play Store si l'application n'est pas installée
+                setTimeout(function() {
+                    var end = new Date().getTime();
+                    if (end - start < 1500) { // Si l'application ne s'est pas ouverte (temps trop court)
+                        // Si l'application n'est pas installée, rediriger vers le store approprié
+                        if (isAndroid) {
+                            window.location = androidPlayStoreLink;
+                        } else if (isIOS) {
+                            window.location = iosAppStoreLink;
+                        }
+                    }
+                }, 1500); // Attendre 1,5 seconde avant de rediriger vers le store
+            } else {
+                // Si l'utilisateur est sur un desktop, rediriger vers le site web
+                window.location = fallbackLink;
+            }
+        };
+    </script>
+
+</head>
+<body>
+    <p>Redirection en cours...</p>
+</body>
+</html>

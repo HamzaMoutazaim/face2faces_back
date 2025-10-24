@@ -1,0 +1,34 @@
+resources:
+    App\Entity\CopyBoard:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["copyBoardRead", "userMiniRead"]
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+                swagger_context:
+                    summary: "Retrieves the collection of Copy resources of the current user"
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["copyBoardUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+        collectionOperations:
+            get:
+                normalization_context:
+                    groups: ["copyBoardRead", "userMiniRead", "projectMiniRead"]
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["copyBoardWrite"]
+            notifications:
+                method: "GET"
+                path: /boards-notifications
+                controller: App\Controller\GetBoardNotificationsAction
+                defaults:
+                    _api_receive: false
+                swagger_context:
+                    summary: "Get Board notification"    

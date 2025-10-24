@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.userinvitedproject.intro'|trans({'%{typeproject}': typeproject}) }}{% endblock %}
+
+{% set intro       = 'email.userinvitedproject.intro'|trans %}
+{% set buttontexte = 'email.userinvitedproject.buttontexte'|trans %}
+{% set buttonurl   =  urlapplication %}
+{% set buttonurlweb   =  'web' %}
+
+{% block content %}
+    {{ 'email.userinvitedproject.body'|trans({'%{username}': userproject.user.givenName, '%{usernamehote}': userproject.userhote.givenName, '%{project}': userproject.project.libelle, '%{activation_link}': urlapplication, '%{typeproject}': typeproject, '%{date}': date, '%{heure}': heure})|raw }}
+{% endblock %}

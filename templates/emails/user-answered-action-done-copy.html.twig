@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.useransweredactioncopy.titledone'|trans({'%{username}': message.author.givenName}) }}{% endblock %}
+
+{% set intro       = 'email.useransweredactioncopy.titledone'|trans({'%{username}': message.author.givenName}) %}
+{% set buttontexte = 'email.useransweredactioncopy.buttontexte'|trans %}
+{% set buttonurl   = urlmessage %}
+{% set buttonurlmobile   = buttonurlmobile %}
+
+{% block content %}
+    {{ 'email.useransweredactioncopy.bodydone'|trans({'%{username}': recipient.givenName, '%{manager}': message.recipient.givenName, '%{resource}': message.author.givenName, '%{project}': message.project.libelle, '%{subject}': tag, '%{message}': message.text, '%{typeproject}': typeproject })|raw }}
+{% endblock %}

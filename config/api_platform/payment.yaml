@@ -1,0 +1,33 @@
+resources:
+    App\Entity\payment:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ['paymentRead']
+            force_eager: false
+        itemOperations:
+            get:
+                access_control: "is_granted('GET_ONE', object)"
+            put:
+                denormalization_context:
+                    groups: ["paymentUpdate"]
+            delete:
+                access_control: "is_granted('DELETE', object)"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["paymentRead"]
+                swagger_context:
+                    summary: "Get all payments of user company"
+            post:
+                access_control: "is_granted('CREATE', object)"
+                denormalization_context:
+                    groups: ["paymentWrite"]
+            #create_admin:
+            #    method: "POST"
+            #    path: /payment/create-admin-account
+            #    controller: App\Controller\CreateAdminAccountAction
+            payment_charge:
+                method: "POST"
+                path: /payment/charge
+                controller: App\Controller\PaymentController

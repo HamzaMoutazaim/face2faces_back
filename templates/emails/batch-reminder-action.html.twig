@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.batchreminderaction.intro'|trans }}{% endblock %}
+
+{% set intro       = 'email.batchreminderaction.intro'|trans %}
+{% set buttontexte = 'email.batchreminderaction.buttontexte'|trans %}
+{% set buttonurl   = urlmessage %}
+{% set buttonurlmobile   = buttonurlmobile %}
+
+{% block content %}
+    {{ 'email.batchreminderaction.body'|trans({'%{username}': recipient.givenName, '%{project}': recall.action.project.libelle, '%{message}': recall.action.description, '%{deadline}': deadline })|raw }}
+{% endblock %}

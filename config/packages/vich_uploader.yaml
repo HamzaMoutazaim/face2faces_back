@@ -1,0 +1,39 @@
+vich_uploader:
+    db_driver: orm
+
+    mappings:
+       profils_media:
+          uri_prefix: /media/profil
+          upload_destination: '%kernel.project_dir%/public/media/profil'
+          namer: vich_uploader.namer_hash
+          delete_on_remove: true
+          delete_on_update: true
+       projects_media:
+          uri_prefix: /media/project
+          upload_destination: '%kernel.project_dir%/public/media/project_img'
+          namer: vich_uploader.namer_hash
+          delete_on_remove: true
+          delete_on_update: true
+       pad_media:
+           uri_prefix: /media/pad
+           upload_destination: '%kernel.project_dir%/public/media/pad'
+           namer: vich_uploader.namer_hash
+           delete_on_remove: true
+           delete_on_update: true
+       media_object:
+          uri_prefix: /media/facedoc
+          upload_destination: '%kernel.project_dir%/public/media/facedoc'
+          namer: vich_uploader.namer_hash
+       media_instant:
+          uri_prefix: /media/instant
+          upload_destination: '%kernel.project_dir%/public/media/instant'
+          namer: vich_uploader.namer_hash
+       media_drive:
+          uri_prefix: /media/drive
+          upload_destination: '%kernel.project_dir%/public/media/drive'
+          namer: vich_uploader.namer_hash
+          # directory_namer:
+          #     service: vich_uploader.directory_namer_subdir
+          #     options: {chars_per_dir: 3, dirs: 2}
+          # delete_on_remove: true
+          # delete_on_update: true

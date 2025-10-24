@@ -1,0 +1,144 @@
+resources:
+    App\Entity\MessageInstant:
+        attributes:
+            mercure: false
+            normalization_context:
+                groups: ["messageRead", "userMiniRead", "copyMiniRead", "filegenericMiniRead"]
+            denormalization_context:
+                groups: ["messageWrite", "copyWrite", "filegenericWrite"]
+            force_eager: false
+        itemOperations:
+            put:
+                access_control: "is_granted('UPDATE', object)"
+                denormalization_context:
+                    groups: ["messageUpdate"]
+                swagger_context:
+                    summary: "The author of the message, the administrator or the creator of the project have the right to update a message"
+                    responses:
+                        403:
+                            description: "The message is already answered"
+            get:
+                #access_control: "is_granted('GET_ONE', object)"
+                swagger_context:
+                    summary: "Get messageinstant by id test."
+            delete:
+                swagger_context:
+                    summary: "Delete a message. Only The admin or the creator of the project can delete a message in the project.
+                    If you delete a message it will cascade delete all informations attached to it (Answer, Filegeneric, comment, copy, recall)
+                    without the Tag"
+                    
+            linkfilesinstant:
+                method: 'POST'
+                path: /messagesinst/{id}/files
+                controller: App\Controller\LinkFilesToMessageAction
+                defaults: 
+                    _api_receive: false
+                denormalization_context:
+                    groups: ["fileAttach"]
+                swagger_context:
+                    summary: "Upload files to message. The author of the message, the administrator or the creator of the project have the right to update a message"
+                    consumes:
+                       - "multipart/form-data"
+                       - "application/json"
+                       - "application/ld+json"
+        collectionOperations:
+            get:
+                normalization_context: 
+                    groups: ["userRead", "messageRead", "messageAdminRead", "filegenericWrite", "filegenericMiniRead", "projectCaption"]
+                swagger_context:
+                    summary: "Retrieves the collection of Tag resources. [ADMIN ONLY]"
+            messagesinstant:
+                path: /messagesinst
+                method: 'GET'
+                normalization_context:
+                    groups: ["userRead", "messageMiniRead", "messageExtraMiniRead", "userMiniRead", "projectCaption", "actionExtraRead"]
+                swagger_context:
+                    summary: "This service will show all the flat messages of all projects that you belong and have accepted their invitations (STATUS : ACCEPTED). Except for private
+                                message if your are not recipient or copy of these messages"
+            usertransmitters:
+                method: "GET"
+                path: /instant-transmitters
+                controller: App\Controller\GetInstantTransmittersAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all transmitters"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+            usertransmittersdoc:
+                method: "GET"
+                path: /instant-transmittersdoc
+                controller: App\Controller\GetInstantTransmittersDocAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all transmitters"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+            deletefile:
+                method: "GET"
+                path: /deletefile
+                controller: App\Controller\DeleteFileAction
+                swagger_context:
+                    summary: "Delete File from message instant"
+                    parameters:
+                        - { name: 'iddoc', type: 'string', in: 'query', required: true }
+                        - { name: 'idmsg', type: 'string', in: 'query', required: true }
+            archivemessage:
+                method: "GET"
+                path: /archivemsg
+                controller: App\Controller\ArchiveMessageAction
+                swagger_context:
+                    summary: "Delete File from message instant"
+                    parameters:
+                        - { name: 'id', type: 'string', in: 'query', required: true }
+            post:
+                denormalization_context:
+                    groups: ["messageinstantWrite", "filegenericWrite", "filegenericMiniRead", "userRead", "messageRead"]
+
+            allmsg:
+                method: "GET"
+                path: /messagesinstants
+                controller: App\Controller\getInstantMsgAction
+                normalization_context:
+                    groups: ["userRead", "messageRead", "messageAdminRead", "filegenericWrite", "filegenericMiniRead", "projectCaption"]
+                swagger_context:
+                    summary: "Get messages instants par projet"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'offset', type: 'string', in: 'query', required: false }
+                        - { name: 'limit', type: 'string', in: 'query', required: false }
+            lostinstant:
+                method: "GET"
+                path: /lostinstant
+                controller: App\Controller\getLostInstantAction
+                normalization_context:
+                    groups: ["userRead", "messageRead", "messageAdminRead", "filegenericWrite", "filegenericMiniRead", "projectCaption"]
+                swagger_context:
+                    summary: "Get messages instants par projet"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'offset', type: 'string', in: 'query', required: false }
+                        - { name: 'limit', type: 'string', in: 'query', required: false }
+            typesdocumentsins:
+                method: "GET"
+                path: /type-documentsins
+                controller: App\Controller\GetMessagesDocumentsInsAction
+                normalization_context:
+                    groups: ["userRead", "messageRead", "messageAdminRead", "filegenericWrite", "filegenericMiniRead", "projectCaption"]
+                swagger_context:
+                    summary: "Get all receivers"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+                        - { name: 'author', type: 'string', in: 'query', required: false }
+            usertransmittersinst:
+                method: "GET"
+                path: /user-transmittersinst
+                controller: App\Controller\GetUserTransmittersInsAction
+                normalization_context:
+                    groups: ["userProjectMiniRead", "userMiniRead"]
+                swagger_context:
+                    summary: "Get all transmitters"
+                    parameters:
+                        - { name: 'project', type: 'string', in: 'query', required: false }
+            

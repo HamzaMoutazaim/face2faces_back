@@ -1,0 +1,19 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.messagetransfert.subject'|trans({'%{subject}': subject}) }}{% endblock %}
+
+{% set intro       = subject %}
+{% set buttontexte = 'email.usercopymessage.buttontexte'|trans %}
+{% set buttonurl   =  urlapplication %}
+{% set buttonurlmobile   = buttonurlmobile %}
+
+{% block content %}
+    <p style="margin: 0px; color: black; line-height: 1.6;">
+    {{ 'email.messagetransfert.body'|trans({'%{sender}': user.fullName, '%{author}': message.author.fullName, '%{project}': message.project.libelle, '%{messageSender}': messageSender, '%{messageAuthor}': message.text})|raw }}
+    <span style="color: gray;">Projet: </span><span style="font-weight: bold;">{{ message.project.libelle }}</span><br/>
+    <span style="color: gray;">Sujet: </span><span style="font-weight: bold;">{{ tag }}</span><br/>
+    <span style="color: gray;">Message: </span><p style="font-weight: bold;">{{ text|nl2br }}</p><br/>
+    <span style="color: gray;">Texte: </span><span style="font-weight: bold;">{{ messageSender }}</span><br/>
+    </p>
+{% endblock %}

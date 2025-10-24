@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.usercommentedmeeting.intro'|trans }}{% endblock %}
+
+{% set intro       = 'email.usercommentedmeeting.intro'|trans %}
+{% set buttontexte = 'email.usercommentedmeeting.buttontexte'|trans %}
+{% set buttonurl   = urlmessage %}
+{% set buttonurlmobile   = buttonurlmobile %}
+
+{% block content %}
+    {{ 'email.usercommentedmeeting.body'|trans({'%{username}': recipient.givenName, '%{usernamesender}': message.author.givenName, '%{project}': message.project.libelle, '%{message}': message.text, '%{typeproject}': typeproject })|raw }}
+{% endblock %}

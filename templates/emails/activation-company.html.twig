@@ -1,0 +1,13 @@
+{% extends 'emails/emails.html.twig' %}
+
+{% trans_default_domain 'email' %}
+{% block subtitle %}{{ 'email.registrationCompany.title'|trans }}{% endblock %}
+
+{% set intro       = 'email.registrationCompany.intro'|trans %}
+{% set buttontexte = 'email.registrationCompany.buttontexte'|trans %}
+{% set buttonurl = urlconfirmation %}
+{% set buttonurlmobile   = buttonurlmobile %}
+
+{% block content %}
+    {{ 'email.registrationCompany.body'|trans({'%{username}': user.givenName, '%{companyName}': user.company.name, '%{activation_link}': urlconfirmatio})|raw }}
+{% endblock %}

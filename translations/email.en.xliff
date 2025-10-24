@@ -1,0 +1,713 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="global" datatype="plaintext" source-language="en" target-language="en">
+    <body>
+        <trans-unit id="email.actionreceive.title" resname="email.actionreceive.title">
+          <source xml:lang="en">New task received!</source>
+          <target xml:lang="en">New task received!</target>
+        </trans-unit>
+
+        <trans-unit id="email.actionreceive.intro" resname="email.actionreceive.intro">
+          <source xml:lang="en">You have received a new task</source>
+          <target xml:lang="en">You have received a new task</target>
+        </trans-unit>
+
+        <trans-unit id="email.actionreceive.buttontexte" resname="email.actionreceive.buttontexte">
+          <source xml:lang="en">See task</source>
+          <target xml:lang="en">See task</target>
+        </trans-unit>
+
+        <trans-unit id="email.actionreceive.body" resname="email.actionreceive.body">
+          <source xml:lang="en"><![CDATA[Hello %{username},<br /> %{manager} has just assigned you a task.<br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Hello %{username},<br /> %{manager} has just assigned you a task.<br /><br />]]></target>
+        </trans-unit>
+
+      <!-- BEGIN REGISTRATION CONFIRMATION -->
+      <trans-unit id="email.registration.title" resname="email.registration.title">
+        <source xml:lang="en">Your account has been created !</source>
+        <target xml:lang="en">Your account has been created !</target>
+      </trans-unit>
+
+      <trans-unit id="email.registration.intro" resname="email.registration.intro">
+        <source xml:lang="en">You must activate your account in order to log in</source>
+        <target xml:lang="en">You must activate your account in order to log in</target>
+      </trans-unit>
+
+      <trans-unit id="email.registration.buttontexte" resname="email.registration.buttontexte">
+        <source xml:lang="en">I activate my account</source>
+        <target xml:lang="en">I activate my account</target>
+      </trans-unit>
+
+      <trans-unit id="email.registration.body" resname="email.registration.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /> We are pleased to welcome you to the Face2faces community. We confirm the creation of your account on the site.<br /><br />To activate your account, please click the button or click <b><a href="%{activation_link}">here</a></b>.<br>]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /> We are pleased to welcome you to the Face2faces community. We confirm the creation of your account on the site.<br /><br />To activate your account, please click the button or click <b><a href="%{activation_link}">here</a></b>.<br>]]></target>
+      </trans-unit>
+
+      <!-- BEGIN RESET PASSWORD -->
+      <trans-unit id="email.resetpwd.title" resname="email.resetpwd.title">
+        <source xml:lang="en">Password reset !</source>
+        <target xml:lang="en">Password reset !</target>
+      </trans-unit>
+
+      <trans-unit id="email.resetpwd.intro" resname="email.resetpwd.intro">
+        <source xml:lang="en">You have 24 hours to reset your password</source>
+        <target xml:lang="en">You have 24 hours to reset your password</target>
+      </trans-unit>
+
+      <trans-unit id="email.resetpwd.buttontexte" resname="email.resetpwd.buttontexte">
+        <source xml:lang="en">Create your password</source>
+        <target xml:lang="en">Create your password</target>
+      </trans-unit>
+
+      <trans-unit id="email.resetpwd.body" resname="email.resetpwd.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /> Please enter the code below to verify your identity and regain access to your Face2faces account. <br/><br/><b>%{code}</b><br/><br/>]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /> Please enter the code below to verify your identity and regain access to your Face2faces account. <br/><br/><b>%{code}</b><br/><br/>]]></target>
+      </trans-unit>
+
+      <!-- BEGIN PASSWORD CHANGED -->
+      <trans-unit id="email.passwordchanged.title" resname="email.passwordchanged.title">
+        <source xml:lang="en">Password change confirmation !</source>
+        <target xml:lang="en">Password change confirmation !</target>
+      </trans-unit>
+
+      <trans-unit id="email.passwordchanged.intro" resname="email.passwordchanged.intro">
+        <source xml:lang="en">You can now log in</source>
+        <target xml:lang="en">You can now log in</target>
+      </trans-unit>
+
+      <trans-unit id="email.passwordchanged.buttontexte" resname="email.passwordchanged.buttontexte">
+        <source xml:lang="en">Log in to Face2faces</source>
+        <target xml:lang="en">Log in to Face2faces</target>
+      </trans-unit>
+
+      <trans-unit id="email.passwordchanged.body" resname="email.passwordchanged.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /> Your password has been saved successfully. It now allows you to access your Face2faces account. To log in click on the button below<br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /> Your password has been saved successfully. It now allows you to access your Face2faces account. To log in click on the button below<br /><br />]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.usercsvcreated.title" resname="email.usercsvcreated.title">
+        <source xml:lang="en">Your account is created !</source>
+        <target xml:lang="en">Your account is created !</target>
+      </trans-unit>
+
+      <trans-unit id="email.useractivated.title" resname="email.useractivated.title">
+        <source xml:lang="en">Your account is activated !</source>
+        <target xml:lang="en">Your account is activated !</target>
+      </trans-unit>
+
+      <trans-unit id="email.useractivated.intro" resname="email.useractivated.intro">
+        <source xml:lang="en">Thank you for activating your account</source>
+        <target xml:lang="en">Thank you for activating your account</target>
+      </trans-unit>
+
+      <trans-unit id="email.useractivated.buttontexte" resname="email.useractivated.buttontexte">
+        <source xml:lang="en">Log in to Face2faces</source>
+        <target xml:lang="en">Log in to Face2faces</target>
+      </trans-unit>
+
+      <trans-unit id="email.useractivated.body" resname="email.useractivated.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /> Your account has been successfully activated. To log in click on the button below<br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /> Your account has been successfully activated. To log in click on the button below<br /><br />]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.usercsvcreated.body" resname="email.usercsvcreated.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /> Your account has been successfully activated.<br />Email : %{email}<br />Password : %{plainPassword}<br /> To log in click on the button above<br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /> Your account has been successfully activated.<br />Email : %{email}<br />Password : %{plainPassword}<br /> To log in click on the button above<br /><br />]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.userinvitedproject.title" resname="email.userinvitedproject.title">
+        <source xml:lang="en">Invitation received !</source>
+        <target xml:lang="en">Invitation received !</target>
+      </trans-unit>
+
+      <trans-unit id="email.userinvitedproject.buttontexte" resname="email.userinvitedproject.buttontexte">
+        <source xml:lang="en">View the invitation</source>
+        <target xml:lang="en">View the invitation</target>
+      </trans-unit>
+
+      <trans-unit id="email.userinvitedproject.intro" resname="email.userinvitedproject.intro">
+        <source xml:lang="en"><![CDATA[You received an invitation to a Group]]></source>
+        <target xml:lang="en"><![CDATA[You received an invitation to a Group]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.userinvitedproject.body" resname="email.userinvitedproject.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /> %{usernamehote} invites you to participate in the %{typeproject} <b>%{project}</b> on the Face2faces application on %{date} around %{heure}. Please click the button or click <b><a href="%{activation_link}">Here</a></b>.<br><br/>]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /> %{usernamehote} invites you to participate in the %{typeproject} <b>%{project}</b> on the Face2faces application on %{date} around %{heure}. Please click the button or click <b><a href="%{activation_link}">Here</a></b>.<br><br/>]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.userinvitedemail.title" resname="email.userinvitedemail.title">
+        <source xml:lang="en">Invitation received !</source>
+        <target xml:lang="en">Invitation received !</target>
+      </trans-unit>
+
+      <trans-unit id="email.userinvitedemail.intro" resname="email.userinvitedemail.intro">
+        <source xml:lang="en"><![CDATA[You received an invitation to a Group]]></source>
+        <target xml:lang="en"><![CDATA[You received an invitation to a Group]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.userinvitedemail.buttontexte" resname="email.userinvitedemail.buttontexte">
+        <source xml:lang="en">Registration</source>
+        <target xml:lang="en">Registration</target>
+      </trans-unit>
+
+      <trans-unit id="email.userinvitedemail.body" resname="email.userinvitedemail.body">
+        <source xml:lang="en"><![CDATA[Hello,<br /> %{usernamehote} invites you to participate in the %{typeproject} <b>%{project}</b> on the Face2faces application. To join, you must first register at the platform level by clicking on the button or by clicking <b><a href="%{activation_link}">here</a></b>.<br><br/>]]></source>
+        <target xml:lang="en"><![CDATA[Hello,<br /> %{usernamehote} invites you to participate in the %{typeproject} <b>%{project}</b> on the Face2faces application. To join, you must first register at the platform level by clicking on the button or by clicking <b><a href="%{activation_link}">here</a></b>.<br><br/>]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.userremindermessage.title" resname="email.userremindermessage.title">
+        <source xml:lang="en">Reminder received !</source>
+        <target xml:lang="en">Reminder received !</target>
+      </trans-unit>
+
+      <trans-unit id="email.userremindermessage.intro" resname="email.userremindermessage.intro">
+        <source xml:lang="en">You received a reminder</source>
+        <target xml:lang="en">You received a reminder</target>
+      </trans-unit>
+
+      <trans-unit id="email.userremindermessage.buttontexte" resname="email.userremindermessage.buttontexte">
+        <source xml:lang="en">Reply to message</source>
+        <target xml:lang="en">Reply to message</target>
+      </trans-unit>
+
+      <trans-unit id="email.userremindermessage.body" resname="email.userremindermessage.body">
+        <source xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has just sent you a reminder regarding the message below of the group <b>%{project}</b> : <br /></span><b>Message</b> : %{message}<br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has just sent you a reminder regarding the message below of the group <b>%{project}</b> : <br /></span><b>Message</b> : %{message}<br /><br />]]></target>
+      </trans-unit>
+
+        <trans-unit id="email.userreminderaction.title" resname="email.userreminderaction.title">
+          <source xml:lang="en">Reminder received !</source>
+          <target xml:lang="en">Reminder received !</target>
+        </trans-unit>
+
+        <trans-unit id="email.userreminderaction.intro" resname="email.userreminderaction.intro">
+          <source xml:lang="en">You received a reminder</source>
+          <target xml:lang="en">You received a reminder</target>
+        </trans-unit>
+
+        <trans-unit id="email.userreminderaction.buttontexte" resname="email.userreminderaction.buttontexte">
+          <source xml:lang="en">Send a proposal</source>
+          <target xml:lang="en">Send a proposal</target>
+        </trans-unit>
+
+        <trans-unit id="email.userreminderaction.body" resname="email.userreminderaction.body">
+          <source xml:lang="en"><![CDATA[Hello %{username},<br /> %{usernamesender} has just sent you a reminder regarding the action below from the %{typeproject} <b>%{project}</b>: <br /><b>Action</b>: %{message}<br/><b>Deadline</b>: %{deadline}<br/><br />]]></source>
+          <target xml:lang="en"><![CDATA[Hello %{username},<br /> %{usernamesender} has just sent you a reminder regarding the action below from the %{typeproject} <b>%{project}</b>: <br /><b>Action</b>: %{message}<br/><b>Deadline</b>: %{deadline}<br/><br />]]></target>
+        </trans-unit>
+
+        <trans-unit id="email.batchreminderaction.title" resname="email.batchreminderaction.title">
+          <source xml:lang="en">Automatic reminder!</source>
+          <target xml:lang="en">Automatic reminder!</target>
+        </trans-unit>
+
+        <trans-unit id="email.batchreminderaction.intro" resname="email.batchreminderaction.intro">
+          <source xml:lang="en">You have received an automatic reminder</source>
+          <target xml:lang="en">You have received an automatic reminder</target>
+        </trans-unit>
+
+        <trans-unit id="email.batchreminderaction.buttontexte" resname="email.batchreminderaction.buttontexte">
+          <source xml:lang="en">Send a proposal</source>
+          <target xml:lang="en">Send a proposal</target>
+        </trans-unit>
+
+        <trans-unit id="email.batchreminderaction.body" resname="email.batchreminderaction.body">
+          <source xml:lang="en"><![CDATA[Hello %{username},<br /> This is an automatic reminder regarding the action below from the Project <b>%{project}</b>: <br /><b>Action</b>: %{message}<br/><b>Deadline</b>: %{deadline}<br/><br />]]></source>
+          <target xml:lang="en"><![CDATA[Hello %{username},<br /> This is an automatic reminder regarding the action below from the Project <b>%{project}</b>: <br /><b>Action</b>: %{message}<br/><b>Deadline</b>: %{deadline}<br/><br />]]></target>
+        </trans-unit>
+
+          <trans-unit id="email.batchremindermessage.title" resname="email.batchremindermessage.title">
+            <source xml:lang="en">Automatic reminder!</source>
+            <target xml:lang="en">Automatic reminder!</target>
+          </trans-unit>
+
+          <trans-unit id="email.batchreminderreceivermessage.title" resname="email.batchreminderreceivermessage.title">
+            <source xml:lang="en">Deadline exceeded for your message!</source>
+            <target xml:lang="en">Deadline exceeded for your message!</target>
+          </trans-unit>
+
+          <trans-unit id="email.batchremindermessage.intro" resname="email.batchremindermessage.intro">
+            <source xml:lang="en">You received an automatic callback</source>
+            <target xml:lang="en">You received an automatic callback</target>
+          </trans-unit>
+
+          <trans-unit id="email.batchreminderreceivermessage.intro" resname="email.batchreminderreceivermessage.intro">
+            <source xml:lang="en">Deadline exceeded for your message</source>
+            <target xml:lang="en">Deadline exceeded for your message</target>
+          </trans-unit>
+
+          <trans-unit id="email.batchremindermessagedeadline.intro" resname="email.batchremindermessagedeadline.intro">
+            <source xml:lang="en">Reminder: Response required before %{deadline}</source>
+            <target xml:lang="en">Reminder: Response required before %{deadline}</target>
+          </trans-unit>
+
+          <trans-unit id="email.batchremindermessage.buttontexte" resname="email.batchremindermessage.buttontexte">
+            <source xml:lang="en">Send a reply</source>
+            <target xml:lang="en">Send a reply</target>
+          </trans-unit>
+
+          <trans-unit id="email.batchreminderreceivermessage.buttontexte" resname="email.batchreminderreceivermessage.buttontexte">
+            <source xml:lang="en">Voir message</source>
+            <target xml:lang="en">Voir message</target>
+          </trans-unit>
+
+          <trans-unit id="email.batchremindermessage.body" resname="email.batchremindermessage.body">
+            <source xml:lang="en"><![CDATA[Hello %{username},<br /> This is an automatic reminder regarding the message below from the Project <b>%{project}</b>: <br /><b>Message</b>: %{message}<br/><b>Deadline</b>: %{deadline}<br/><br />]]></source>
+            <target xml:lang="en"><![CDATA[Hello %{username},<br /> This is an automatic reminder regarding the message below from the Project <b>%{project}</b>: <br /><b>Message</b>: %{message}<br/><b>Deadline</b>: %{deadline}<br/><br />]]></target>
+          </trans-unit>
+
+          <trans-unit id="email.batchdeadlinemessage.body" resname="email.batchdeadlinemessage.body">
+            <source xml:lang="en"><![CDATA[Hello %{username},<br /> We are writing to remind you that there is an important message awaiting your response from the Project <b>%{project}</b>: <br /><b>Message</b>: %{message}<br/><br />]]></source>
+            <target xml:lang="en"><![CDATA[Hello %{username},<br /> We are writing to remind you that there is an important message awaiting your response from the Project <b>%{project}</b>: <br /><b>Message</b>: %{message}<br/><br />]]></target>
+          </trans-unit>
+
+          <trans-unit id="email.batchdeadlinereceivermessage.body" resname="email.batchdeadlinereceivermessage.body">
+            <source xml:lang="en"><![CDATA[Hello %{username},<br /> We inform you that the deadline to respond to your message, sent on %{date}, regarding the project %{project}, has passed without receiving a reply</b>: <br /><b>Message</b>: %{message}<br /><b>Response deadline</b>: %{deadline}<br/><br />]]></source>
+            <target xml:lang="en"><![CDATA[Hello %{username},<br /> We inform you that the deadline to respond to your message, sent on %{date}, regarding the project %{project}, has passed without receiving a reply</b>: <br /><b>Message</b>: %{message}<br /><b>Response deadline</b>: %{deadline}<br/><br />]]></target>
+          </trans-unit>
+
+         <trans-unit id="email.userreceivedaction.title" resname="email.userreceivedaction.title">
+           <source xml:lang="en">New task received !</source>
+           <target xml:lang="en">New task received !</target>
+         </trans-unit>
+
+         <trans-unit id="email.userreceivedaction.intro" resname="email.userreceivedaction.intro">
+           <source xml:lang="en">New task received</source>
+           <target xml:lang="en">New task received</target>
+         </trans-unit>
+
+         <trans-unit id="email.userreceivedaction.buttontexte" resname="email.userreceivedaction.buttontexte">
+           <source xml:lang="en">Make a proposal</source>
+           <target xml:lang="en">Make a proposal</target>
+         </trans-unit>
+
+         <trans-unit id="email.userreceivedaction.body" resname="email.userreceivedaction.body">
+           <source xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has sent you a task regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br /></span>Message: <b>%{message}</b><br /><br />]]></source>
+           <target xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has sent you a task regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br /></span>Message: <b>%{message}</b><br /><br />]]></target>
+         </trans-unit>
+
+        <trans-unit id="email.userreceivedmeeting.title" resname="email.userreceivedmeeting.title">
+          <source xml:lang="en">New meeting received !</source>
+          <target xml:lang="en">New meeting received !</target>
+        </trans-unit>
+
+        <trans-unit id="email.userreceivedmeeting.intro" resname="email.userreceivedmeeting.intro">
+          <source xml:lang="en">New meeting received</source>
+          <target xml:lang="en">New meeting received</target>
+        </trans-unit>
+
+        <trans-unit id="email.userreceivedmeeting.buttontexte" resname="email.userreceivedmeeting.buttontexte">
+          <source xml:lang="en">View the meeting</source>
+          <target xml:lang="en">View the meeting</target>
+        </trans-unit>
+
+        <trans-unit id="email.userreceivedmeeting.body" resname="email.userreceivedmeeting.body">
+          <source xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has copied you on a meeting in the %{typeproject} <b>%{project}</b>: <br /></span><b>Message</b>: %{message}<br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has copied you on a meeting in the %{typeproject} <b>%{project}</b>: <br /></span><b>Message</b>: %{message}<br /><br />]]></target>
+        </trans-unit>
+
+      <trans-unit id="email.userreceivedmessage.title" resname="email.userreceivedmessage.title">
+        <source xml:lang="en">Message received !</source>
+        <target xml:lang="en">Message received !</target>
+      </trans-unit>
+
+      <trans-unit id="email.userreceivedmessage.intro" resname="email.userreceivedmessage.intro">
+        <source xml:lang="en">New message received</source>
+        <target xml:lang="en">New message received</target>
+      </trans-unit>
+
+      <trans-unit id="email.userreceivedmessage.buttontexte" resname="email.userreceivedmessage.buttontexte">
+        <source xml:lang="en">Reply to message</source>
+        <target xml:lang="en">Reply to message</target>
+      </trans-unit>
+
+      <trans-unit id="email.userreceivedmessage.body" resname="email.userreceivedmessage.body">
+        <source xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has just sent you a message regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br /></span>Message: <b>%{message}</b><br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has just sent you a message regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br /></span>Message: <b>%{message}</b><br /><br />]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.usercopymessage.title" resname="email.usercopymessage.title">
+        <source xml:lang="en">You are in copy of a message</source>
+        <target xml:lang="en">You are in copy of a message</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercopymessage.intro" resname="email.usercopymessage.intro">
+        <source xml:lang="en">New message</source>
+        <target xml:lang="en">New message</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercopymessage.buttontexte" resname="email.usercopymessage.buttontexte">
+        <source xml:lang="en">View the message</source>
+        <target xml:lang="en">View the message</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercopymessage.body" resname="email.usercopymessage.body">
+        <source xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has copied you on the message addressed to %{usernamerecipient} regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br /></span>Message: <b>%{message}</b><br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[<span style="color: #5f5f5f;">Hello %{username},<br /> %{usernamesender} has copied you on the message addressed to %{usernamerecipient} regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br /></span>Message: <b>%{message}</b><br /><br />]]></target>
+      </trans-unit>
+
+        <trans-unit id="email.usercopymessageaction.title" resname="email.usercopymessageaction.title">
+          <source xml:lang="en">Vous êtes en copie d'une tâche</source>
+          <target xml:lang="en">Vous êtes en copie d'une tâche</target>
+        </trans-unit>
+
+        <trans-unit id="email.usercopymessageaction.intro" resname="email.usercopymessageaction.intro">
+          <source xml:lang="en">Nouvelle tâche</source>
+          <target xml:lang="en">Nouvelle tâche</target>
+        </trans-unit>
+
+        <trans-unit id="email.usercopymessageaction.buttontexte" resname="email.usercopymessageaction.buttontexte">
+          <source xml:lang="en">Voir la tâche</source>
+          <target xml:lang="en">Voir la tâche</target>
+        </trans-unit>
+
+        <trans-unit id="email.usercopymessageaction.body" resname="email.usercopymessageaction.body">
+          <source xml:lang="en"><![CDATA[Hello %{username},<br /> %{usernamesender} has copied you on a task assigned to %{usernamerecipient} regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Hello %{username},<br /> %{usernamesender} has copied you on a task assigned to %{usernamerecipient} regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredaction.title" resname="email.useransweredaction.title">
+          <source xml:lang="en">Proposition reçue !</source>
+          <target xml:lang="en">Proposition reçue !</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredaction.titlerefuse" resname="email.useransweredaction.titlerefuse">
+          <source xml:lang="en">Proposition refusée !</source>
+          <target xml:lang="en">Proposition refusée !</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredaction.titledone" resname="email.useransweredaction.titledone">
+          <source xml:lang="en">Proposition validée !</source>
+          <target xml:lang="en">Proposition validée !</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredaction.intro" resname="email.useransweredaction.intro">
+          <source xml:lang="en">Response received</source>
+          <target xml:lang="en">Response received</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredaction.buttontexte" resname="email.useransweredaction.buttontexte">
+          <source xml:lang="en">See the answer</source>
+          <target xml:lang="en">See the answer</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredaction.body" resname="email.useransweredaction.body">
+          <source xml:lang="en"><![CDATA[Hello %{username},<br /><br /> %{usernamerecipient} has just made a proposal to you regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Hello %{username},<br /><br /> %{usernamerecipient} has just made a proposal to you regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredaction.bodydone" resname="email.useransweredaction.bodydone">
+          <source xml:lang="en"><![CDATA[Hello %{usernamerecipient},<br /><br /> %{username} has approved your proposal regarding the:<br /><br /> Project: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Hello %{usernamerecipient},<br /><br /> %{username} has approved your proposal regarding the:<br /><br /> Project: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredaction.bodyrefuse" resname="email.useransweredaction.bodyrefuse">
+          <source xml:lang="en"><![CDATA[Hello %{usernamerecipient},<br /><br /> %{username} has declined your proposal in the %{typeproject} <b>%{project}</b> regarding the Subject <b>%{subject}</b>: <br /><b>Message</b>: %{message}<br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Hello %{usernamerecipient},<br /><br /> %{username} has declined your proposal in the %{typeproject} <b>%{project}</b> regarding the Subject <b>%{subject}</b>: <br /><b>Message</b>: %{message}<br /><br />]]></target>
+        </trans-unit>
+
+      <trans-unit id="email.useransweredmessage.title" resname="email.useransweredmessage.title">
+        <source xml:lang="en">Response received</source>
+        <target xml:lang="en">Response received</target>
+      </trans-unit>
+
+      <trans-unit id="email.useransweredmessage.intro" resname="email.useransweredmessage.intro">
+        <source xml:lang="en">Response received</source>
+        <target xml:lang="en">Response received</target>
+      </trans-unit>
+
+      <trans-unit id="email.useransweredmessage.buttontexte" resname="email.useransweredmessage.buttontexte">
+        <source xml:lang="en">View response</source>
+        <target xml:lang="en">View response</target>
+      </trans-unit>
+
+      <trans-unit id="email.useransweredmessage.body" resname="email.useransweredmessage.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /><br /> %{usernamerecipient} has just replied to your question regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /><br /> %{usernamerecipient} has just replied to your question regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.usercopyansweredmessage.title" resname="email.usercopyansweredmessage.title">
+        <source xml:lang="en">You are in copy</source>
+        <target xml:lang="en">You are in copy</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercopyansweredmessage.intro" resname="email.usercopyansweredmessage.intro">
+        <source xml:lang="en">New response</source>
+        <target xml:lang="en">New response</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercopyansweredmessage.buttontexte" resname="email.usercopyansweredmessage.buttontexte">
+        <source xml:lang="en">View response</source>
+        <target xml:lang="en">View response</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercopyansweredmessage.body" resname="email.usercopyansweredmessage.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /><br /> %{usernamesender} has copied you on their response addressed to %{usernamerecipient} regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /><br /> %{usernamesender} has copied you on their response addressed to %{usernamerecipient} regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.usercommentedmessage.titlesender" resname="email.usercommentedmessage.titlesender">
+        <source xml:lang="en">Comment received</source>
+        <target xml:lang="en">Comment received</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercommentedmessage.titlerecipient" resname="email.usercommentedmessage.titlerecipient">
+        <source xml:lang="en">Your question received a comment</source>
+        <target xml:lang="en">Your question received a comment</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercommentedmessage.titlecopy" resname="email.usercommentedmessage.titlecopy">
+        <source xml:lang="en">You have been copied on a comment</source>
+        <target xml:lang="en">You have been copied on a comment</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercommentedmessage.intro" resname="email.usercommentedmessage.intro">
+        <source xml:lang="en">New comment</source>
+        <target xml:lang="en">New comment</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercommentedmessage.buttontexte" resname="email.usercommentedmessage.buttontexte">
+        <source xml:lang="en">View comment</source>
+        <target xml:lang="en">View comment</target>
+      </trans-unit>
+
+      <trans-unit id="email.usercommentedmessage.body" resname="email.usercommentedmessage.body">
+        <source xml:lang="en"><![CDATA[Hello %{username},<br /> %{usernamesender} has copied you on a comment regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /> %{usernamesender} has copied you on a comment regarding the:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Subject: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.usercommentedmessage.bodyaction" resname="email.usercommentedmessage.bodyaction">
+          <source xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{usernamesender} vous a mis en copie d'un commentaire d'une tache concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{usernamesender} vous a mis en copie d'un commentaire d'une tache concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.contactus.subject" resname="email.contactus.subject">
+        <source xml:lang="en">Contact us - new message</source>
+        <target xml:lang="en">Contact us - new message</target>
+      </trans-unit>
+
+      <trans-unit id="email.contactus.body" resname="email.contactus.body">
+        <source xml:lang="en"><![CDATA[Hello,<br /> below is the received message]]<br/><br/> Type : %{nature}<br/><br/> Email : %{email}<br/><br/> Sujet : %{object}<br/><br/> Message : %{message}<br/><br/>]]></source>
+        <target xml:lang="en"><![CDATA[Hello,<br /> below is the received message]]<br/><br/> Type : %{nature}<br/><br/> Email : %{email}<br/><br/> Sujet : %{object}<br/><br/> Message : %{message}<br/><br/>]]></target>
+      </trans-unit>
+
+      <trans-unit id="email.messagetransfert.title" resname="email.messagetransfert.title">
+        <source xml:lang="en">Message transferred by Email</source>
+        <target xml:lang="en">Message transferred by Email</target>
+      </trans-unit>
+      <trans-unit id="email.messagetransfert.subject" resname="email.messagetransfert.subject">
+        <source xml:lang="en">%{subject}</source>
+        <target xml:lang="en">%{subject}</target>
+      </trans-unit>
+
+      <trans-unit id="email.messagetransfert.body" resname="email.messagetransfert.body">
+        <source xml:lang="en">
+          <![CDATA[This message has been automatically forwarded to you via the platform https://www.face2faces.com/ by %{sender} on:<br/>]]>
+        </source>
+        <target xml:lang="en">
+          <![CDATA[This message has been automatically forwarded to you via the platform https://www.face2faces.com/ by %{sender} on:<br/>]]>
+        </target>
+      </trans-unit>
+
+        <trans-unit id="email.useraddedcompany.title" resname="email.useraddedcompany.title">
+          <source xml:lang="en">Vous êtes ajouté dans un compte d'entreprise !</source>
+          <target xml:lang="en">Vous êtes ajouté dans un compte d'entreprise !</target>
+        </trans-unit>
+
+        <trans-unit id="email.useraddedcompany.buttontexte" resname="email.useraddedcompany.buttontexte">
+          <source xml:lang="en">View the invitation</source>
+          <target xml:lang="en">View the invitation</target>
+        </trans-unit>
+
+        <trans-unit id="email.useraddedcompany.intro" resname="email.useraddedcompany.intro">
+          <source xml:lang="en">You are added to a business account</source>
+          <target xml:lang="en">You are added to a business account</target>
+        </trans-unit>
+
+        <trans-unit id="email.useraddedcompany.body" resname="email.useraddedcompany.body">
+          <source xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{usernamehote} vous a ajouté dans le compte de la société <b>%{companyName}</b> sur l'application Face2faces <br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{usernamehote} vous a ajouté dans le compte de la société <b>%{companyName}</b> sur l'application Face2faces <br /><br />]]></target>
+        </trans-unit>
+
+      <trans-unit id="email.registrationCompany.title" resname="email.registrationCompany.title">
+        <source xml:lang="en">Confirmation de votre société !</source>
+        <target xml:lang="en">Confirmation de votre société !</target>
+      </trans-unit>
+
+      <trans-unit id="email.registrationCompany.intro" resname="email.registrationCompany.intro">
+        <source xml:lang="en">Vous devez activer votre société pour pouvoir vous connecter</source>
+        <target xml:lang="en">Vous devez activer votre société pour pouvoir vous connecter</target>
+      </trans-unit>
+
+      <trans-unit id="email.registrationCompany.buttontexte" resname="email.registrationCompany.buttontexte">
+        <source xml:lang="en">Je confirme ma société</source>
+        <target xml:lang="en">Je confirme ma société</target>
+      </trans-unit>
+
+      <trans-unit id="email.registrationCompany.body" resname="email.registrationCompany.body">
+        <source xml:lang="en"><![CDATA[Bonjour %{username},<br /> Nous sommes ravis de vous accueillir dans la communauté Face2faces. Nous vous confirmons la création de votre société <b>%{companyName}</b>.<br /><br />Pour confirmer votre compte, merci de cliquer sur le bouton ci-dessous ou d'utiliser le code ci dessous :<br/><br/>]]></source>
+        <target xml:lang="en"><![CDATA[Bonjour %{username},<br /> Nous sommes ravis de vous accueillir dans la communauté Face2faces. Nous vous confirmons la création de votre société <b>%{companyName}</b>.<br /><br />Pour confirmer votre compte, merci de cliquer sur le bouton ci-dessous ou d'utiliser le code ci dessous :<br/><br/>]]></target>
+      </trans-unit>
+      
+         <trans-unit id="email.emailaddedcompany.title" resname="email.emailaddedcompany.title">
+           <source xml:lang="en">Vous êtes ajouté dans un compte d'entreprise !</source>
+           <target xml:lang="en">Vous êtes ajouté dans un compte d'entreprise !</target>
+         </trans-unit>
+
+         <trans-unit id="email.emailaddedcompany.intro" resname="email.emailaddedcompany.intro">
+           <source xml:lang="en">View the invitation</source>
+           <target xml:lang="en">View the invitation</target>
+         </trans-unit>
+
+         <trans-unit id="email.emailaddedcompany.buttontexte" resname="email.emailaddedcompany.buttontexte">
+           <source xml:lang="en">Inscription</source>
+           <target xml:lang="en">Inscription</target>
+         </trans-unit>
+
+         <trans-unit id="email.emailaddedcompany.body" resname="email.emailaddedcompany.body">
+           <source xml:lang="en"><![CDATA[Bonjour,<br /> %{usernamehote} vous a ajouté dans le compte de la société <b>%{companyName}</b> sur l'application Face2faces. Pour rejoindre la société vous devez vous inscrire au niveau de la plateforme en cliquant sur le bouton <b>Inscription</b> ci-dessous.<br /><br />]]></source>
+           <target xml:lang="en"><![CDATA[Bonjour,<br /> %{usernamehote} vous a ajouté dans le compte de la société <b>%{companyName}</b> sur l'application Face2faces. Pour rejoindre la société vous devez vous inscrire au niveau de la plateforme en cliquant sur le bouton <b>Inscription</b> ci-dessous.<br /><br />]]></target>
+         </trans-unit>
+
+         <trans-unit id="email.userinvitedemailconf.title" resname="email.userinvitedemailconf.title">
+           <source xml:lang="en">Vous êtes ajouté dans un compte d'entreprise !</source>
+           <target xml:lang="en">Vous êtes ajouté dans un compte d'entreprise !</target>
+         </trans-unit>
+
+         <trans-unit id="email.userinvitedemailconf.intro" resname="email.userinvitedemailconf.intro">
+           <source xml:lang="en">View the invitation</source>
+           <target xml:lang="en">View the invitation</target>
+         </trans-unit>
+
+         <trans-unit id="email.userinvitedemailconf.buttontexte" resname="email.userinvitedemailconf.buttontexte">
+           <source xml:lang="en">Inscription</source>
+           <target xml:lang="en">Inscription</target>
+         </trans-unit>
+
+         <trans-unit id="email.userinvitedemailconf.body" resname="email.userinvitedemailconf.body">
+           <source xml:lang="en"><![CDATA[Bonjour,<br /> %{usernamehote} vous a ajouté dans le compte de la société <b>%{companyName}</b> sur l'application Face2faces. Pour rejoindre la société vous devez vous inscrire au niveau de la plateforme en cliquant sur le bouton <b>Inscription</b> ci-dessous.<br /><br />]]></source>
+           <target xml:lang="en"><![CDATA[Bonjour,<br /> %{usernamehote} vous a ajouté dans le compte de la société <b>%{companyName}</b> sur l'application Face2faces. Pour rejoindre la société vous devez vous inscrire au niveau de la plateforme en cliquant sur le bouton <b>Inscription</b> ci-dessous.<br /><br />]]></target>
+         </trans-unit>
+
+      <trans-unit id="email.usercommentedaction.titlerecipient" resname="email.usercommentedaction.titlerecipient">
+          <source xml:lang="en">Vous avez reçu un commentaire sur une tache</source>
+          <target xml:lang="en">Vous avez reçu un commentaire sur une tache</target>
+      </trans-unit>
+
+        <trans-unit id="email.userreceivedaction.titlecopy" resname="email.userreceivedaction.titlecopy">
+            <source xml:lang="en">%{username} a recu une tâche !</source>
+            <target xml:lang="en">%{username} a recu une tâche !</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredactioncopy.title" resname="email.useransweredactioncopy.title">
+          <source xml:lang="en">%{username} à envoyé une proposition !</source>
+          <target xml:lang="en">%{username} à envoyé une proposition !</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredactioncopy.titlerefuse" resname="email.useransweredactioncopy.titlerefuse">
+          <source xml:lang="en">La proposition de %{username} est refusée !</source>
+          <target xml:lang="en">La proposition de %{username} est refusée !</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredactioncopy.titledone" resname="email.useransweredactioncopy.titledone">
+          <source xml:lang="en">La proposition de %{username} est validée !</source>
+          <target xml:lang="en">La proposition de %{username} est validée !</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredactioncopy.intro" resname="email.useransweredactioncopy.intro">
+          <source xml:lang="en">Proposition reçu</source>
+          <target xml:lang="en">Proposition reçu</target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredactioncopy.buttontexte" resname="email.useransweredactioncopy.buttontexte">
+          <source xml:lang="en">Voir la proposition</source>
+          <target xml:lang="en">Voir la proposition</target>
+        </trans-unit>
+
+        <trans-unit id="email.userreceivedaction.bodycopy" resname="email.userreceivedaction.bodycopy">
+           <source xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{manager} a affecté une tache à %{resource} image.png]]></source>
+           <target xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{manager} a affecté une tache à %{resource} concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredactioncopy.body" resname="email.useransweredactioncopy.body">
+          <source xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{resource} vient d'envoyer une proposition à la tache de %{manager} concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{resource} vient d'envoyer une proposition à la tache de %{manager} concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredactioncopy.bodydone" resname="email.useransweredactioncopy.bodydone">
+          <source xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{manager} a validé la proposition de %{resource} concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{manager} a validé la proposition de %{resource} concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+        </trans-unit>
+
+        <trans-unit id="email.useransweredactioncopy.bodyrefuse" resname="email.useransweredactioncopy.bodyrefuse">
+          <source xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{manager} a refusé la proposition de %{resource} concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></source>
+          <target xml:lang="en"><![CDATA[Bonjour %{username},<br /> %{manager} a refusé la proposition de %{resource} concernant le:<br /><br /> %{typeproject}: <b>%{project}</b><br /> Sujet: <b>%{subject}</b>  <br /><br />Message: <b>%{message}</b><br /><br />]]></target>
+        </trans-unit>
+
+       <trans-unit id="email.usercopymessagemetting.title" resname="email.usercopymessagemetting.title">
+         <source xml:lang="en">Vous êtes en copie d'une reunion</source>
+         <target xml:lang="en">Vous êtes en copie d'une reunion</target>
+       </trans-unit>
+
+       <trans-unit id="email.usercopymessagemetting.intro" resname="email.usercopymessagemetting.intro">
+         <source xml:lang="en">Nouvelle reunion</source>
+         <target xml:lang="en">Nouvelle reunion</target>
+       </trans-unit>
+
+       <trans-unit id="email.usercopymessagemetting.buttontexte" resname="email.usercopymessagemetting.buttontexte">
+         <source xml:lang="en">Voir la reunion</source>
+         <target xml:lang="en">Voir la reunion</target>
+       </trans-unit>
+
+       <trans-unit id="email.usercopymessagemetting.body" resname="email.usercopymessagemetting.body">
+         <source xml:lang="en"><![CDATA[Bonjour %{username},<br /><br /> %{usernamesender} vous a mis en copie d'une reunion concernant le %{typeproject} <b>%{project}</b>  : <br /><b>Message</b> : %{message}<br /><br />]]></source>
+         <target xml:lang="en"><![CDATA[Bonjour %{username},<br /><br /> %{usernamesender} vous a mis en copie d'une reunion concernant le %{typeproject} <b>%{project}</b>  : <br /><b>Message</b> : %{message}<br /><br />]]></target>
+       </trans-unit>
+
+       <trans-unit id="email.usercommentedmeeting.title" resname="email.usercommentedmeeting.title">
+         <source xml:lang="en">%{username} a commenté une réunion</source>
+         <target xml:lang="en">%{username} a commenté une réunion</target>
+       </trans-unit>
+
+       <trans-unit id="email.usercommentedmeeting.intro" resname="email.usercommentedmeeting.intro">
+         <source xml:lang="en">New comment</source>
+         <target xml:lang="en">New comment</target>
+       </trans-unit>
+
+       <trans-unit id="email.usercommentedmeeting.buttontexte" resname="email.usercommentedmeeting.buttontexte">
+         <source xml:lang="en">View comment</source>
+         <target xml:lang="en">View comment</target>
+       </trans-unit>
+
+       <trans-unit id="email.usercommentedmeeting.body" resname="email.usercommentedmeeting.body">
+         <source xml:lang="en"><![CDATA[Bonjour %{username},<br /><br /> %{usernamesender} vous a mis en copie d'un commentaire d'une réunion dans le %{typeproject} <b>%{project}</b> : <br /><b>Message</b> : %{message}<br /><br />]]></source>
+         <target xml:lang="en"><![CDATA[Bonjour %{username},<br /><br /> %{usernamesender} vous a mis en copie d'un commentaire d'une réunion dans le %{typeproject} <b>%{project}</b> : <br /><b>Message</b> : %{message}<br /><br />]]></target>
+       </trans-unit>
+
+    </body>
+    <!--<body>
+        
+      <trans-unit id="email.titleregistration" resname="email.registration.title">
+        <source xml:lang="en">Confirmation de votre compte !</source>
+        <target xml:lang="en">Congratulations !</target>
+      </trans-unit>
+
+      <trans-unit id="email.bodyregistration" resname="email.registration.body">
+        <source xml:lang="en"><![CDATA[Bonjour %{username},<br /><br /> Nous sommes ravis de vous accueillir dans la communauté FaceAndYou. Nous vous confirmons la création de votre compte sur le site.<br /><br />Vous pouvez confirmer votre compte en cliquant sur le lien suivant : <a href="%{confirmation}">Confirmer</a><br /><br />L’équipe d’FaceAndYou]]></source>
+        <target xml:lang="en"><![CDATA[Bonjour %{username},<br /><br /> Nous sommes ravis de vous accueillir dans la communauté FaceAndYou. Nous vous confirmons la création de votre compte sur le site.<br /><br />Vous pouvez confirmer votre compte en cliquant sur le lien suivant : <a href="%{confirmation}">Confirmer</a><br /><br />FaceAndYou Team]]></target>
+      </trans-unit>
+
+
+      <trans-unit id="email.titleresetpwd" resname="email.resetpwd.title">
+        <source xml:lang="en">Réinitilisation de mot de passe !</source>
+        <target xml:lang="en">Reset Password!</target>
+      </trans-unit>
+
+
+      <trans-unit id="email.bodyresetpwd" resname="email.resetpwd.body">
+        <source xml:lang="en"><![CDATA[Bonjour %{username},<br /><br /> Pour réinitialiser votre mot de passe, merci de cliquer sur ce lien : <a href="%{confirmation}">Réinitialisation de mot de passe</a><br /><br />L’équipe d’FaceAndYou]]></source>
+        <target xml:lang="en"><![CDATA[Hello %{username},<br /><br /> To reset your password – please visit : <a href="%{confirmation}">Reset Password</a><br /><br />FaceAndYou Team]]></target>
+      </trans-unit>
+
+    </body>-->
+  </file>
+</xliff>
